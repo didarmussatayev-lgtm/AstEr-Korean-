@@ -11,7 +11,9 @@ export type Block =
   /** a picture (e.g. cut from the textbook); src is relative to public/ */
   | { type: 'img'; src: string; caption?: L }
   /** an audio track (e.g. from the textbook CD) with an optional transcript */
-  | { type: 'audio'; src: string; title?: L; transcript?: string };
+  | { type: 'audio'; src: string; title?: L; transcript?: string }
+  /** a listening script read aloud by text-to-speech: every line can be played, and the text is shown with a translation */
+  | { type: 'script'; title?: L; lines: { who: string; ko: string; tr: L }[] };
 
 export interface Vocab {
   ko: string;

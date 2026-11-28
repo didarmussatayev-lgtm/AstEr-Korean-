@@ -11,7 +11,7 @@ import type { Step } from '../lib/steps';
 import type { Block, Lesson as LessonT, StorySentence, Vocab } from '../lib/types';
 import { Card, ProgressBar, Rich, SpeakButton } from '../components/ui';
 import { ExerciseRunner } from '../components/ExerciseRunner';
-import { media, speak } from '../lib/speak';
+import { media, speak, speakAll } from '../lib/speak';
 import { speakable } from '../lib/quiz';
 
 export default function Lesson() {
@@ -238,6 +238,24 @@ function BlockView({ b }: { b: Block }) {
         {b.title && <b>🎧 {tx(b.title)}</b>}
         <audio controls preload="none" src={media(b.src)} />
         {b.transcript && <details><summary>{tx({ ru: 'Текст', en: 'Transcript', kk: 'Мәтін', tr: 'Metin' })}</summary><p className="ko">{b.transcript}</p></details>}
+      </div>
+    );
+  if (b.type === 'script')
+    return (
+      <div className="book-audio script">
+        <div className="script-head">
+          <b>🎧 {tx(b.title ?? { ru: 'Слушаем', en: 'Listen', kk: 'Тыңдаймыз', tr: 'Dinleyelim' })}</b>
+          <button type="button" className="btn" onClick={() => speakAll(b.lines.map((x) => x.ko))}>▶ {tx({ ru: 'Слушать всё', en: 'Play all', kk: 'Бәрін тыңдау', tr: 'Hepsini dinle' })}</button>
+        </div>
+        {b.lines.map((x, i) => (
+          <div key={i} className="script-line">
+            <SpeakButton text={x.ko} />
+            <div>
+              <div className="ko"><b>{x.who}</b> {x.ko}</div>
+              <div className="muted">{tx(x.tr)}</div>
+            </div>
+          </div>
+        ))}
       </div>
     );
   if (b.type === 'table')
