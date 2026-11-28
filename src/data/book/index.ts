@@ -1,4 +1,6 @@
 import type { Exam, Lesson, L } from '../../lib/types';
+import type { Block } from '../../lib/types';
+import { scripts } from './scripts';
 import { unit as u01 } from './u01';
 import { unit as u02 } from './u02';
 import { unit as u03 } from './u03';
@@ -38,7 +40,19 @@ export interface BookUnit {
   exam: Exam['exercises'];
 }
 
-const raw: BookUnit[] = [u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20];
+/** puts the listening script (text + text-to-speech) right after the «listen» picture, which has no audio of its own */
+const withScript = (u: BookUnit): BookUnit => {
+  const script = scripts[u.n];
+  if (!script) return u;
+  const theory = u.lesson.theory.map((sec) => {
+    const at = sec.blocks.findIndex((b: Block) => b.type === 'img' && /\/listen\.webp$/.test(b.src));
+    if (at < 0) return sec;
+    return { ...sec, blocks: [...sec.blocks.slice(0, at + 1), script, ...sec.blocks.slice(at + 1)] };
+  });
+  return { ...u, lesson: { ...u.lesson, theory } };
+};
+
+const raw: BookUnit[] = [u01, u02, u03, u04, u05, u06, u07, u08, u09, u10, u11, u12, u13, u14, u15, u16, u17, u18, u19, u20].map(withScript);
 
 export const bookLevel = (n: number) => BOOK_BASE + n;
 export const isBookLevel = (level: number) => level > BOOK_BASE && level < 1000;

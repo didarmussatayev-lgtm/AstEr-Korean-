@@ -28,6 +28,20 @@ export function speak(text: string, rate = 0.85) {
   window.speechSynthesis.speak(u);
 }
 
+/** reads several lines one after another */
+export function speakAll(lines: string[], rate = 0.85) {
+  if (!canSpeak()) return;
+  window.speechSynthesis.cancel();
+  for (const text of lines) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    u.rate = rate;
+    const v = voiceFor('ko');
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }
+}
+
 if (canSpeak()) {
   window.speechSynthesis.onvoiceschanged = () => {
     delete cached.ko;
