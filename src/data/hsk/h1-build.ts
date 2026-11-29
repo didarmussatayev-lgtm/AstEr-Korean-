@@ -2,6 +2,7 @@ import type { Block, DialogueLine, Exercise, L, StorySentence, Vocab } from '../
 import type { BookUnit } from '../book';
 import type { PlanItem } from '../plan';
 import { l } from '../helpers';
+import { wb1 } from './h1-wb';
 
 /**
  * HSK 1 lessons follow the textbook «HSK标准教程 1» page by page: warm-up → texts (each with its recording,
@@ -118,6 +119,31 @@ export function layout(s: Spec) {
     theory.push({ title: sec.title, blocks: sec.blocks });
     const d = addEx(sec.ex);
     plan.push(d.length ? { r: theory.length - 1, d } : { r: theory.length - 1 });
+  }
+  // workbook (练习册) listening: the recording with its script, then questions about it
+  const wb = wb1[s.n];
+  if (wb) {
+    const nn = String(s.n).padStart(2, '0');
+    const lines = [
+      ...wb.p2.flatMap((d) => d.map(([who, zh, ru, en]) => ({ who: who as string, ko: zh, tr: l(ru, en) }))),
+      ...wb.p3.map((q) => ({ who: '•', ko: q.zh, tr: l(q.ru, q.en) })),
+    ];
+    theory.push({
+      title: l('Рабочая тетрадь · слушаем', 'Workbook · listening'),
+      blocks: [
+        { type: 'p', text: l('Послушай запись из рабочей тетради (диалоги и предложения) и читай текст под ней. Потом ответь на вопросы.', 'Listen to the recording from the workbook (dialogues and sentences) and follow the text below it. Then answer the questions.') },
+        { type: 'script', title: l(`Запись ${nn}-1`, `Track ${nn}-1`), audio: wbAudio(`${nn}-1`), lines },
+      ],
+    });
+    const qs: Exercise[] = wb.p3.map((q, i): Exercise => {
+      const opts = q.a.map(([ru, en]) => l(ru, en));
+      const at = i % 3;
+      const order = [...opts.slice(1)];
+      order.splice(at, 0, opts[0]);
+      return { type: 'choice', prompt: l(q.q[0], q.q[1]), options: order, answer: at, passage: q.zh };
+    });
+    const d = addEx(qs);
+    plan.push({ r: theory.length - 1, d });
   }
   plan.push({ mix: true });
   const rest = addEx(s.practice);
