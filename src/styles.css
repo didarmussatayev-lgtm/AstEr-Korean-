@@ -298,3 +298,7 @@ th { background: var(--brand-soft); }
 
 .script-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .script-line { display: flex; gap: .6rem; align-items: flex-start; padding: .3rem 0; }
+
+.audio-row { display: grid; gap: .2rem; }
+.audio-row audio { width: 100%; }
+.chips { display: flex; gap: .4rem; flex-wrap: wrap; }
