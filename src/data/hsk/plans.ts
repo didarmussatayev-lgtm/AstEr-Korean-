@@ -1,9 +1,9 @@
 import type { PlanItem } from '../plan';
 import { h1PartAt, h1Plans } from './h1-specs';
+import { tb2 } from './tb2';
 
 /** Teaching order of the HSK lessons (see the PlanItem legend in ../plan.ts). */
-export const hskPlans: Record<string, PlanItem[]> = {
-  ...h1Plans,
+const h2Raw: Record<string, PlanItem[]> = {
   'h2-01': [
     { w: [0, 1, 2], d: [24, 25] }, { w: [3, 4, 9], d: [26] }, { mix: true }, { w: [5, 6, 7], d: [1, 2, 28] }, { w: [8, 10, 11], d: [29] }, { mix: true, d: [0] },
     { r: 0 }, { r: 1, d: [3, 10] }, { w: [12, 13, 14], d: [27] },
@@ -77,9 +77,28 @@ export const hskPlans: Record<string, PlanItem[]> = {
   ],
 };
 
+/** the plan of an HSK 2 lesson: the texts of the book first, then the old plan shifted past them, then the pronunciation sections */
+const withBook = (id: string, plan: PlanItem[]): PlanItem[] => {
+  const t = tb2[Number(id.slice(3))];
+  if (!t) return plan;
+  const k = t.texts.length;
+  const p = t.pron.length;
+  const shifted = plan.map((it): PlanItem => ('r' in it ? { ...it, r: it.r + k } : it));
+  const total = k + Math.max(0, ...plan.map((it) => ('r' in it ? it.r + 1 : 0)), 0);
+  return [
+    ...Array.from({ length: k }, (_, i): PlanItem => ({ r: i })),
+    ...shifted,
+    ...Array.from({ length: p }, (_, i): PlanItem => ({ r: Math.max(total, k + 0) + i })),
+  ];
+};
+
+export const hskPlans: Record<string, PlanItem[]> = {
+  ...h1Plans,
+  ...Object.fromEntries(Object.entries(h2Raw).map(([id, plan]) => [id, withBook(id, plan)])),
+};
+
 /** where part 2 starts in each plan */
-export const hskPartAt: Record<string, number> = {
-  ...h1PartAt,
+const h2PartRaw: Record<string, number> = {
   'h2-01': 9,
   'h2-02': 9,
   'h2-03': 8,
@@ -95,4 +114,10 @@ export const hskPartAt: Record<string, number> = {
   'h2-13': 6,
   'h2-14': 6,
   'h2-15': 6,
+};
+
+/** part 2 starts after the same plan items as before, plus the texts of the book placed in front */
+export const hskPartAt: Record<string, number> = {
+  ...h1PartAt,
+  ...Object.fromEntries(Object.entries(h2PartRaw).map(([id, at]) => [id, at + (tb2[Number(id.slice(3))]?.texts.length ?? 0)])),
 };
