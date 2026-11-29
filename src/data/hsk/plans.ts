@@ -1,7 +1,9 @@
 import type { PlanItem } from '../plan';
+import { h1PartAt, h1Plans } from './h1-specs';
 
 /** Teaching order of the HSK lessons (see the PlanItem legend in ../plan.ts). */
 export const hskPlans: Record<string, PlanItem[]> = {
+  ...h1Plans,
   'h2-01': [
     { w: [0, 1, 2], d: [24, 25] }, { w: [3, 4, 9], d: [26] }, { mix: true }, { w: [5, 6, 7], d: [1, 2, 28] }, { w: [8, 10, 11], d: [29] }, { mix: true, d: [0] },
     { r: 0 }, { r: 1, d: [3, 10] }, { w: [12, 13, 14], d: [27] },
@@ -77,6 +79,7 @@ export const hskPlans: Record<string, PlanItem[]> = {
 
 /** where part 2 starts in each plan */
 export const hskPartAt: Record<string, number> = {
+  ...h1PartAt,
   'h2-01': 9,
   'h2-02': 9,
   'h2-03': 8,

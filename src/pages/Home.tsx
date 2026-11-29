@@ -129,6 +129,7 @@ export default function Home() {
                           <b>{tx(exam.title)}</b>
                           <span className="muted">
                             {examResult ? `${t('bestScore')}: ${Math.round(examResult.best * 100)}%` : t('examIntro')}
+                            {!examResult?.passed && left > 0 && ` · ${tx({ ru: 'можно сдать сразу, не проходя уроки', en: 'you can take it right away, without the lessons', kk: 'сабақтарды өтпей-ақ тапсыруға болады', tr: 'dersleri bitirmeden hemen girebilirsin' })}`}
                           </span>
                         </span>
                         <span className="go">{examResult?.passed ? '✓' : '›'}</span>

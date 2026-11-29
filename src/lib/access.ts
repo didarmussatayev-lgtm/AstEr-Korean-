@@ -20,5 +20,5 @@ export function lessonsLeft(level: number, p: Progress): number {
   return unitsOfLevel(level).filter((u) => !unitDone(p.lessons, u)).length;
 }
 
-export const isExamUnlocked = (level: number, p: Progress) =>
-  isLevelOpen(level, p) && lessonsLeft(level, p) === 0;
+/** The exam of an open level can be taken at any time — passing it opens the next level even without doing the lessons. */
+export const isExamUnlocked = (level: number, p: Progress) => isLevelOpen(level, p);

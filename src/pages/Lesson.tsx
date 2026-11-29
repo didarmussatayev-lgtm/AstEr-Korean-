@@ -245,13 +245,15 @@ function BlockView({ b }: { b: Block }) {
       <div className="book-audio script">
         <div className="script-head">
           <b>🎧 {tx(b.title ?? { ru: 'Слушаем', en: 'Listen', kk: 'Тыңдаймыз', tr: 'Dinleyelim' })}</b>
-          <button type="button" className="btn" onClick={() => speakAll(b.lines.map((x) => x.ko))}>▶ {tx({ ru: 'Слушать всё', en: 'Play all', kk: 'Бәрін тыңдау', tr: 'Hepsini dinle' })}</button>
+          {!b.audio && <button type="button" className="btn" onClick={() => speakAll(b.lines.map((x) => x.ko))}>▶ {tx({ ru: 'Слушать всё', en: 'Play all', kk: 'Бәрін тыңдау', tr: 'Hepsini dinle' })}</button>}
         </div>
+        {b.audio && <audio controls preload="none" src={media(b.audio)} />}
         {b.lines.map((x, i) => (
           <div key={i} className="script-line">
             <SpeakButton text={x.ko} />
             <div>
               <div className="ko"><b>{x.who}</b> {x.ko}</div>
+              {x.py && <div className="py">{x.py}</div>}
               <div className="muted">{tx(x.tr)}</div>
             </div>
           </div>

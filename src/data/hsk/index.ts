@@ -4,7 +4,10 @@ import type { BookUnit } from '../book';
 import { BOOK_PASS } from '../book';
 import { hskLevel } from '../series';
 import { trDict } from './tr-dict';
+import { trDict1 } from './tr-dict1';
 import { lessonTracks } from './audio';
+import { buildUnit } from './h1-build';
+import { h1Specs } from './h1-specs';
 import { unit as h2_01 } from './h2-01';
 import { unit as h2_02 } from './h2-02';
 import { unit as h2_03 } from './h2-03';
@@ -32,7 +35,7 @@ function withTr<T>(x: T): T {
   if (Array.isArray(x)) return x.map(withTr) as unknown as T;
   if (x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) {
     const o = x as Record<string, unknown>;
-    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? trDict[o.en] } as T;
+    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? (trDict[o.en] ?? trDict1[o.en]) } as T;
     return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, withTr(v)])) as T;
   }
   return x;
@@ -40,12 +43,12 @@ function withTr<T>(x: T): T {
 
 /** puts the recordings of the lesson (textbook and workbook) at the end of its first section */
 function withAudio(hsk: number, u: BookUnit): BookUnit {
-  const names = { tb: l('Учебник', 'Textbook'), wb: l('Рабочая тетрадь', 'Workbook') };
+  const names = { tb: { ...l('Учебник', 'Textbook'), tr: 'Ders kitabı', kk: 'Оқулық' }, wb: { ...l('Рабочая тетрадь', 'Workbook'), tr: 'Çalışma kitabı', kk: 'Жұмыс дәптері' } };
   const blocks: Block[] = (['tb', 'wb'] as const).flatMap((kind) =>
     lessonTracks(hsk, kind, u.n).map((t): Block => ({
       type: 'audio',
       src: t.file,
-      title: { ru: `${names[kind].ru} · ${String(u.n).padStart(2, '0')}-${t.part}`, en: `${names[kind].en} · ${String(u.n).padStart(2, '0')}-${t.part}` },
+      title: { ru: `${names[kind].ru} · ${String(u.n).padStart(2, '0')}-${t.part}`, en: `${names[kind].en} · ${String(u.n).padStart(2, '0')}-${t.part}`, tr: `${names[kind].tr} · ${String(u.n).padStart(2, '0')}-${t.part}`, kk: `${names[kind].kk} · ${String(u.n).padStart(2, '0')}-${t.part}` },
     })),
   );
   if (!blocks.length) return u;
@@ -63,7 +66,13 @@ interface HskBook {
   units: BookUnit[];
 }
 
-const books: HskBook[] = [{ hsk: 2, units: hsk2 }];
+/** HSK 1 follows the textbook «HSK标准教程 1»; the recordings sit inside the lessons, in the order of the book */
+const hsk1: BookUnit[] = h1Specs.map((s) => {
+  const u = buildUnit(s);
+  return { ...u, lesson: withTr(u.lesson), exam: withTr(u.exam) };
+});
+
+const books: HskBook[] = [{ hsk: 1, units: hsk1 }, { hsk: 2, units: hsk2 }];
 
 const lessonId = (hsk: number, n: number) => `h${hsk}-${String(n).padStart(2, '0')}`;
 
@@ -92,20 +101,19 @@ export interface HskSection {
 
 /** what the Chinese course home shows: one section per HSK level (an empty section is announced as "soon") */
 export const hskSections: HskSection[] = [
-  {
-    hsk: 1,
-    title: { ru: 'HSK 1', en: 'HSK 1' },
-    blurb: { ru: 'Первые 150 слов: приветствия, числа, время, семья.', en: 'The first 150 words: greetings, numbers, time, family.', tr: 'İlk 150 kelime: selamlaşma, sayılar, zaman, aile.' },
-    levels: [],
-  },
   ...books.map((b) => ({
     hsk: b.hsk,
     title: { ru: `HSK ${b.hsk}`, en: `HSK ${b.hsk}` },
-    blurb: {
-      ru: 'По рабочей тетради «HSK标准教程 2»: 15 уроков, после каждого — экзамен на 90%.',
-      en: 'Following the «HSK Standard Course 2» workbook: 15 lessons, each with a 90% exam.',
-      tr: '«HSK标准教程 2» çalışma kitabına göre: 15 ders, her birinin ardından %90 geçme notlu sınav.',
-    },
+    blurb: b.hsk === 1
+      ? {
+          ru: 'По учебнику «HSK标准教程 1»: тексты с записями, слова, пояснения, произношение и иероглифы — как в книге, по порядку. Экзамен на 90% после каждого урока.',
+          en: 'Following the «HSK Standard Course 1» textbook: texts with recordings, words, notes, pronunciation and characters — in the order of the book. A 90% exam after each lesson.',
+        }
+      : {
+          ru: 'По рабочей тетради «HSK标准教程 2»: 15 уроков, после каждого — экзамен на 90%.',
+          en: 'Following the «HSK Standard Course 2» workbook: 15 lessons, each with a 90% exam.',
+          tr: '«HSK标准教程 2» çalışma kitabına göre: 15 ders, her birinin ardından %90 geçme notlu sınav.',
+        },
     levels: b.units.map((u) => ({
       level: hskLevel(b.hsk, u.n),
       emoji: u.lesson.emoji,

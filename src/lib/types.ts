@@ -13,7 +13,7 @@ export type Block =
   /** an audio track (e.g. from the textbook CD) with an optional transcript */
   | { type: 'audio'; src: string; title?: L; transcript?: string }
   /** a listening script read aloud by text-to-speech: every line can be played, and the text is shown with a translation */
-  | { type: 'script'; title?: L; lines: { who: string; ko: string; tr: L }[] };
+  | { type: 'script'; title?: L; /** recording of the whole text (src relative to public/) */ audio?: string; lines: { who: string; ko: string; py?: string; tr: L }[] };
 
 export interface Vocab {
   ko: string;
@@ -26,9 +26,9 @@ export interface Vocab {
 }
 
 export type Exercise =
-  | { type: 'choice'; prompt: L; options: Text[]; answer: number; why?: L; passage?: string; ref?: string }
-  | { type: 'cloze'; sentence: string; tr?: L; options: Text[]; answer: number; why?: L }
-  | { type: 'tf'; statement: Text; answer: boolean; why?: L }
+  | { type: 'choice'; prompt: L; options: Text[]; answer: number; why?: L; passage?: string; ref?: string; audio?: string }
+  | { type: 'cloze'; sentence: string; tr?: L; options: Text[]; answer: number; why?: L; audio?: string }
+  | { type: 'tf'; statement: Text; answer: boolean; why?: L; audio?: string }
   | { type: 'listen'; say: string; options: L[]; answer: number; ref?: string; audio?: string }
   | { type: 'match'; prompt: L; pairs: { ko: string; tr: Text }[] }
   | { type: 'build'; prompt: L; tokens: string[]; answer: string[] }

@@ -41,3 +41,40 @@ export function summarize(d: ProgressData | null, today = new Date().toISOString
     exams: d?.exams ?? {},
   };
 }
+
+const union = (a: string[] = [], b: string[] = []) => Array.from(new Set([...a, ...b]));
+
+/**
+ * What is stored is never replaced by something smaller: a stale browser (an old tab, a device that was offline, a copy
+ * made before a login) cannot wipe finished lessons or exam results. Lessons and letters are united, exams keep the best
+ * score and any pass, cards keep the more practised copy; the newer copy decides the rest.
+ */
+export function mergeStored(old: ProgressData | null, next: ProgressData): ProgressData {
+  if (!old) return next;
+  const newer = (next.updatedAt ?? 0) >= (old.updatedAt ?? 0) ? next : old;
+  const lessons = union(old.lessons, next.lessons);
+  const exams: NonNullable<ProgressData['exams']> = { ...(old.exams ?? {}) };
+  for (const [id, e] of Object.entries(next.exams ?? {})) {
+    const o = exams[id];
+    exams[id] = o ? { best: Math.max(o.best ?? 0, e.best ?? 0), passed: Boolean(o.passed || e.passed), at: (o.at ?? '') > (e.at ?? '') ? o.at : e.at } : e;
+  }
+  const cards: Record<string, Record<string, unknown>> = { ...((old.cards ?? {}) as Record<string, Record<string, unknown>>) };
+  for (const [id, c] of Object.entries((next.cards ?? {}) as Record<string, Record<string, unknown>>)) {
+    const o = cards[id];
+    const reps = (x?: Record<string, unknown>) => (typeof x?.reps === 'number' ? x.reps : 0);
+    cards[id] = !o || reps(c) > reps(o) || (reps(c) === reps(o) && String(c.due ?? '') >= String(o.due ?? '')) ? c : o;
+  }
+  const oldResume = (old as { resume?: Record<string, unknown> }).resume ?? {};
+  const nextResume = (next as { resume?: Record<string, unknown> }).resume ?? {};
+  const resume = Object.fromEntries(Object.entries({ ...oldResume, ...(newer === next ? nextResume : oldResume) }).filter(([id]) => !lessons.includes(id)));
+  return {
+    ...newer,
+    xp: Math.max(old.xp ?? 0, next.xp ?? 0),
+    lessons,
+    letters: union(old.letters, next.letters),
+    exams,
+    cards: cards as ProgressData['cards'],
+    ...({ resume } as object),
+    updatedAt: Math.max(old.updatedAt ?? 0, next.updatedAt ?? 0),
+  };
+}
