@@ -3,7 +3,7 @@ import { authenticate, checkPassword, clearFailures, hashPassword, noteFailure, 
 import { config } from '../config.js';
 import { q } from '../db.js';
 import { grantedLevels, openLevels } from '../access.js';
-import { cleanProgress } from '../progress.js';
+import { cleanProgress, mergeStored } from '../progress.js';
 import type { ProgressData } from '../progress.js';
 
 interface UserRow {
@@ -68,10 +68,13 @@ export async function studentRoutes(app: FastifyInstance) {
   app.put('/progress', { preHandler: authenticate, bodyLimit: 1_000_000 }, async (req, reply) => {
     const data = cleanProgress(req.body);
     if (!data) return reply.code(400).send({ error: 'Invalid progress data' });
+    // merge with what is stored so an out-of-date client can never erase finished lessons or exam results
+    const { rows } = await q<{ data: ProgressData }>('select data from progress where user_id = $1', [req.user!.id]);
+    const merged = mergeStored(rows[0]?.data ?? null, data);
     await q(
       `insert into progress (user_id, data, updated_at) values ($1, $2, now())
        on conflict (user_id) do update set data = excluded.data, updated_at = now()`,
-      [req.user!.id, data],
+      [req.user!.id, merged],
     );
     return reply.code(204).send();
   });

@@ -3,9 +3,20 @@ import type { ReactNode } from 'react';
 import type { Card, ExamResult, LessonResume, Progress } from './types';
 import { newCard, today, addDays, isDue } from './srs';
 import { backend } from './backend';
+import { mergeProgress } from './merge';
 import type { AuthUser } from './backend';
 
 const KEY = 'aster-korean:progress:v1';
+/** who the progress kept in this browser belongs to (absent: made before logins were required) */
+const OWNER_KEY = 'aster-korean:progress:owner';
+
+const readOwner = () => {
+  try {
+    return localStorage.getItem(OWNER_KEY);
+  } catch {
+    return null;
+  }
+};
 
 const empty = (): Progress => ({
   xp: 0,
@@ -41,6 +52,11 @@ interface Ctx {
   recordExam: (id: string, score: number, passed: boolean) => void;
   saveResume: (id: string, r: LessonResume | null) => void;
   syncing: boolean;
+  /** the first check of the saved session has finished */
+  authReady: boolean;
+  /** the session ended by itself (the progress stays in this browser and is merged back after the next login) */
+  sessionExpired: boolean;
+  signOut: () => Promise<void>;
 }
 
 const Ctx = createContext<Ctx | null>(null);
@@ -54,6 +70,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [p, setP] = useState<Progress>(loadLocal);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [syncing, setSyncing] = useState(false);
+  const [authReady, setAuthReady] = useState(!backend);
+  const [sessionExpired, setSessionExpired] = useState(false);
+  const explicitOut = useRef(false);
+  const hadUser = useRef(false);
   const pRef = useRef(p);
   pRef.current = p;
 
@@ -73,11 +93,41 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // auth state
   useEffect(() => {
     if (!backend) return;
-    backend.getUser().then(setUser);
+    backend.getUser().then((u) => {
+      setUser(u);
+      setAuthReady(true);
+      // a saved session that no longer works: progress of this account is still kept here
+      if (!u && readOwner()) setSessionExpired(true);
+    });
     return backend.onAuthChange(setUser);
   }, []);
 
-  // on login: pull remote, newer copy wins
+  // a session that ends by itself (not by the student pressing «sign out») must not lose anything
+  const userId0 = user?.id;
+  useEffect(() => {
+    if (userId0) {
+      hadUser.current = true;
+      setSessionExpired(false);
+    } else if (hadUser.current) {
+      if (!explicitOut.current) setSessionExpired(true);
+      else {
+        explicitOut.current = false;
+        hadUser.current = false;
+      }
+    }
+  }, [userId0]);
+
+  // coming back to the tab: make sure the session is still alive, so the login form appears at once instead of after lost work
+  useEffect(() => {
+    if (!backend) return;
+    const check = () => {
+      if (document.visibilityState === 'visible' && hadUser.current) void backend!.getUser().then(setUser);
+    };
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
+  }, []);
+
+  // on login: merge what this browser has with what the server has (nothing is ever dropped), then save the result
   const userId = user?.id;
   useEffect(() => {
     if (!backend || !userId) return;
@@ -85,12 +135,18 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setSyncing(true);
     backend.loadProgress().then((remote) => {
       if (cancelled) return;
-      if (remote) {
-        // the newer copy wins, but `granted` (levels opened by an admin) always comes from the server
-        setP((prev) =>
-          remote.updatedAt > prev.updatedAt ? { ...empty(), ...remote, granted: remote.granted ?? [] } : { ...prev, granted: remote.granted ?? [] },
-        );
+      const owner = readOwner();
+      // progress kept here for someone else is never merged into this account
+      const local = owner && owner !== userId ? empty() : pRef.current;
+      const merged = mergeProgress(local, remote);
+      if (!remote || merged.updatedAt > (remote.updatedAt ?? 0) || owner !== userId) merged.updatedAt = Math.max(merged.updatedAt, Date.now());
+      try {
+        localStorage.setItem(OWNER_KEY, userId);
+      } catch {
+        /* ignore */
       }
+      setP(merged);
+      void backend!.saveProgress(merged);
       setSyncing(false);
     });
     return () => {
@@ -99,14 +155,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [userId]);
 
   // signing out drops admin-granted levels held in this browser
-  const hadUser = useRef(false);
   useEffect(() => {
-    if (userId) hadUser.current = true;
-    else if (hadUser.current) {
-      hadUser.current = false;
-      setP((prev) => (prev.granted.length ? { ...prev, granted: [] } : prev));
-    }
-  }, [userId]);
+    if (!userId && hadUser.current && p.granted.length) setP((prev) => (prev.granted.length ? { ...prev, granted: [] } : prev));
+  }, [userId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // leaving the tab or switching apps: send the latest progress right away instead of waiting for the debounce
   useEffect(() => {
@@ -191,8 +242,23 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [update],
   );
 
+  const signOut = useCallback(async () => {
+    if (!backend) return;
+    explicitOut.current = true;
+    // send the latest progress first, then forget it on this device
+    if (pRef.current.updatedAt > 0) await backend.saveProgress(pRef.current).catch(() => undefined);
+    await backend.signOut();
+    try {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem(OWNER_KEY);
+    } catch {
+      /* ignore */
+    }
+    setP(empty());
+  }, []);
+
   const dueCount = useMemo(() => Object.values(p.cards).filter((c) => isDue(c)).length, [p.cards]);
 
-  const value: Ctx = { p, user, dueCount, gain, addCards, setCard, completeLesson, learnLetters, recordExam, saveResume, syncing };
+  const value: Ctx = { p, user, dueCount, gain, addCards, setCard, completeLesson, learnLetters, recordExam, saveResume, syncing, authReady, sessionExpired, signOut };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

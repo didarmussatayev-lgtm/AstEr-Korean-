@@ -26,6 +26,7 @@ export function createRestBackend(apiUrl: string): Backend {
       /* ignore */
     }
   };
+  const emit = (u: AuthUser | null) => listeners.forEach((l) => l(u));
   const call = async (path: string, init: RequestInit = {}) => {
     const t = token();
     const res = await fetch(`${base}${path}`, {
@@ -33,10 +34,13 @@ export function createRestBackend(apiUrl: string): Backend {
       headers: { 'Content-Type': 'application/json', ...(t ? { Authorization: `Bearer ${t}` } : {}), ...init.headers },
     });
     const body = res.status === 204 ? null : await res.json().catch(() => null);
+    // the session ended (token expired or revoked): tell the app so it can ask to log in again
+    if (res.status === 401 && t) {
+      setToken(null);
+      emit(null);
+    }
     return { ok: res.ok, status: res.status, body };
   };
-  const emit = (u: AuthUser | null) => listeners.forEach((l) => l(u));
-
   const getUser = async (): Promise<AuthUser | null> => {
     if (!token()) return null;
     const r = await call('/me');

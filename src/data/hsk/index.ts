@@ -4,6 +4,7 @@ import type { BookUnit } from '../book';
 import { BOOK_PASS } from '../book';
 import { hskLevel } from '../series';
 import { trDict } from './tr-dict';
+import { trDict1 } from './tr-dict1';
 import { lessonTracks } from './audio';
 import { buildUnit } from './h1-build';
 import { h1Specs } from './h1-specs';
@@ -34,7 +35,7 @@ function withTr<T>(x: T): T {
   if (Array.isArray(x)) return x.map(withTr) as unknown as T;
   if (x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) {
     const o = x as Record<string, unknown>;
-    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? trDict[o.en] } as T;
+    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? (trDict[o.en] ?? trDict1[o.en]) } as T;
     return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, withTr(v)])) as T;
   }
   return x;
@@ -42,12 +43,12 @@ function withTr<T>(x: T): T {
 
 /** puts the recordings of the lesson (textbook and workbook) at the end of its first section */
 function withAudio(hsk: number, u: BookUnit): BookUnit {
-  const names = { tb: l('Учебник', 'Textbook'), wb: l('Рабочая тетрадь', 'Workbook') };
+  const names = { tb: { ...l('Учебник', 'Textbook'), tr: 'Ders kitabı', kk: 'Оқулық' }, wb: { ...l('Рабочая тетрадь', 'Workbook'), tr: 'Çalışma kitabı', kk: 'Жұмыс дәптері' } };
   const blocks: Block[] = (['tb', 'wb'] as const).flatMap((kind) =>
     lessonTracks(hsk, kind, u.n).map((t): Block => ({
       type: 'audio',
       src: t.file,
-      title: { ru: `${names[kind].ru} · ${String(u.n).padStart(2, '0')}-${t.part}`, en: `${names[kind].en} · ${String(u.n).padStart(2, '0')}-${t.part}` },
+      title: { ru: `${names[kind].ru} · ${String(u.n).padStart(2, '0')}-${t.part}`, en: `${names[kind].en} · ${String(u.n).padStart(2, '0')}-${t.part}`, tr: `${names[kind].tr} · ${String(u.n).padStart(2, '0')}-${t.part}`, kk: `${names[kind].kk} · ${String(u.n).padStart(2, '0')}-${t.part}` },
     })),
   );
   if (!blocks.length) return u;
