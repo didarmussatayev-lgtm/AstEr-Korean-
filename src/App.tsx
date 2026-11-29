@@ -8,11 +8,12 @@ import Review from './pages/Review';
 import Account from './pages/Account';
 import Exam from './pages/Exam';
 import Courses from './pages/Courses';
+import Audio from './pages/Audio';
 import CourseSoon from './pages/CourseSoon';
 import { useCourse } from './lib/course';
 
 export default function App() {
-  const { t, lang, setLang } = useI18n();
+  const { t, tx, lang, setLang } = useI18n();
   const { dueCount } = useProgress();
   const { course } = useCourse();
   const home = course.ready ? <Home /> : <CourseSoon course={course} />;
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/hangul" element={<Hangul />} />
           <Route path="/lesson/:id" element={<Lesson />} />
           <Route path="/exam/:id" element={<Exam />} />
+          <Route path="/audio" element={<Audio />} />
           <Route path="/review" element={<Review />} />
           <Route path="/account" element={<Account />} />
           <Route path="*" element={home} />
@@ -44,6 +46,7 @@ export default function App() {
       <nav className="tabbar" aria-label="Main">
         <NavLink to="/" end><span>🏠</span>{t('home')}</NavLink>
         {course.id !== 'chinese' && <NavLink to="/hangul"><span className="ko">한</span>{t('hangul')}</NavLink>}
+        {course.id === 'chinese' && <NavLink to="/audio"><span>🎧</span>{tx({ ru: 'Аудио', en: 'Audio', kk: 'Аудио', tr: 'Ses' })}</NavLink>}
         <NavLink to="/review"><span>🃏{dueCount > 0 && <i className="badge">{dueCount}</i>}</span>{t('review')}</NavLink>
         <NavLink to="/account"><span>👤</span>{t('account')}</NavLink>
       </nav>

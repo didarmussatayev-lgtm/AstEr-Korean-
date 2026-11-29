@@ -1,8 +1,10 @@
-import type { Exam, Lesson, L } from '../../lib/types';
+import type { Block, Exam, Lesson, L } from '../../lib/types';
+import { l } from '../helpers';
 import type { BookUnit } from '../book';
 import { BOOK_PASS } from '../book';
 import { hskLevel } from '../series';
 import { trDict } from './tr-dict';
+import { lessonTracks } from './audio';
 import { unit as h2_01 } from './h2-01';
 import { unit as h2_02 } from './h2-02';
 import { unit as h2_03 } from './h2-03';
@@ -36,11 +38,25 @@ function withTr<T>(x: T): T {
   return x;
 }
 
-const hsk2: BookUnit[] = [h2_01, h2_02, h2_03, h2_04, h2_05, h2_06, h2_07, h2_08, h2_09, h2_10, h2_11, h2_12, h2_13, h2_14, h2_15].map((u) => ({
-  ...u,
-  lesson: withTr(u.lesson),
-  exam: withTr(u.exam),
-}));
+/** puts the recordings of the lesson (textbook and workbook) at the end of its first section */
+function withAudio(hsk: number, u: BookUnit): BookUnit {
+  const names = { tb: l('Учебник', 'Textbook'), wb: l('Рабочая тетрадь', 'Workbook') };
+  const blocks: Block[] = (['tb', 'wb'] as const).flatMap((kind) =>
+    lessonTracks(hsk, kind, u.n).map((t): Block => ({
+      type: 'audio',
+      src: t.file,
+      title: { ru: `${names[kind].ru} · ${String(u.n).padStart(2, '0')}-${t.part}`, en: `${names[kind].en} · ${String(u.n).padStart(2, '0')}-${t.part}` },
+    })),
+  );
+  if (!blocks.length) return u;
+  const [first, ...rest] = u.lesson.theory;
+  return { ...u, lesson: { ...u.lesson, theory: [{ ...first, blocks: [...first.blocks, ...blocks] }, ...rest] } };
+}
+
+const hsk2: BookUnit[] = [h2_01, h2_02, h2_03, h2_04, h2_05, h2_06, h2_07, h2_08, h2_09, h2_10, h2_11, h2_12, h2_13, h2_14, h2_15].map((u) => {
+  const w = withAudio(2, u);
+  return { ...w, lesson: withTr(w.lesson), exam: withTr(w.exam) };
+});
 
 interface HskBook {
   hsk: number;
