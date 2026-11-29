@@ -34,9 +34,10 @@ export function speakAll(lines: string[], rate = 0.85) {
   window.speechSynthesis.cancel();
   for (const text of lines) {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ko-KR';
-    u.rate = rate;
-    const v = voiceFor('ko');
+    const zh = isChinese(text);
+    u.lang = zh ? 'zh-CN' : 'ko-KR';
+    u.rate = zh ? Math.min(rate, 0.8) : rate;
+    const v = voiceFor(zh ? 'zh' : 'ko');
     if (v) u.voice = v;
     window.speechSynthesis.speak(u);
   }

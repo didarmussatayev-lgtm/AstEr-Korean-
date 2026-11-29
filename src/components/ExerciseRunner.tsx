@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Exercise, Text } from '../lib/types';
 import { useI18n } from '../lib/i18n';
 import { norm, ProgressBar, shuffle, SpeakButton } from './ui';
-import { isChinese, play, speak } from '../lib/speak';
+import { isChinese, media, play, speak } from '../lib/speak';
 import { GuidedWrite } from './write/GuidedWrite';
 import { MNEMONICS, mnemoText } from '../data/mnemonics';
 
@@ -76,6 +76,7 @@ export function ExerciseRunner({ exercises, exam = false, startAt = 0, onPos, on
       <ProgressBar value={pos} max={queue.length} />
       {exam && <p className="muted">{pos + 1} / {queue.length}</p>}
       <div className="ex-body" key={pos}>
+        {'audio' in e && e.audio && e.type !== 'listen' && e.type !== 'dictation' && <audio className="ex-audio" controls preload="none" src={media(e.audio)} />}
         {e.type === 'choice' && (
           <Choice
             top={e.passage ? <Passage text={e.passage} /> : undefined}
