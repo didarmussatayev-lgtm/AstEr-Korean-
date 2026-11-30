@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Han } from '../lib/pinyin';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useI18n } from '../lib/i18n';
 import { useProgress } from '../lib/progress';
@@ -96,8 +97,8 @@ export default function Exam() {
           <ul className="review-list">
             {wrong.map((o, i) => (
               <li key={i}>
-                <div className="ko">{describe(o.ex, tx)}</div>
-                {o.correct && <b className="ko">→ {o.correct}</b>}
+                <div className="ko"><Han text={describe(o.ex, tx)} /></div>
+                {o.correct && <b className="ko">→ <Han text={o.correct} /></b>}
               </li>
             ))}
           </ul>

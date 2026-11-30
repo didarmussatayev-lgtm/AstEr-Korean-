@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Han } from '../lib/pinyin';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { isLevelOpen } from '../lib/access';
 import { useI18n } from '../lib/i18n';
@@ -237,7 +238,7 @@ function BlockView({ b }: { b: Block }) {
       <div className="book-audio">
         {b.title && <b>🎧 {tx(b.title)}</b>}
         <audio controls preload="none" src={media(b.src)} />
-        {b.transcript && <details><summary>{tx({ ru: 'Текст', en: 'Transcript', kk: 'Мәтін', tr: 'Metin' })}</summary><p className="ko">{b.transcript}</p></details>}
+        {b.transcript && <details><summary>{tx({ ru: 'Текст', en: 'Transcript', kk: 'Мәтін', tr: 'Metin' })}</summary><p className="ko"><Han text={b.transcript} /></p></details>}
       </div>
     );
   if (b.type === 'script')
@@ -252,7 +253,7 @@ function BlockView({ b }: { b: Block }) {
           <div key={i} className="script-line">
             <SpeakButton text={x.ko} />
             <div>
-              <div className="ko"><b>{x.who}</b> {x.ko}</div>
+              <div className="ko"><b>{x.who}</b> {x.py ? x.ko : <Han text={x.ko} />}</div>
               {x.py && <div className="py">{x.py}</div>}
               <div className="muted">{tx(x.tr)}</div>
             </div>
@@ -267,7 +268,7 @@ function BlockView({ b }: { b: Block }) {
           <thead><tr>{b.head.map((h, i) => <th key={i}>{tx(h)}</th>)}</tr></thead>
           <tbody>
             {b.rows.map((r, i) => (
-              <tr key={i}>{r.map((c, k) => <td key={k} className={/[\u3131-\uD79D]/.test(tx(c)) ? 'ko' : ''}>{tx(c)}</td>)}</tr>
+              <tr key={i}>{r.map((c, k) => <td key={k} className={/[\u3131-\uD79D]/.test(tx(c)) ? 'ko' : ''}><Han text={tx(c)} /></td>)}</tr>
             ))}
           </tbody>
         </table>
@@ -278,7 +279,7 @@ function BlockView({ b }: { b: Block }) {
       {b.items.map((x, i) => (
         <li key={i}>
           <SpeakButton text={x.ko} />
-          <span className="ko big">{x.ko}</span>
+          <span className="ko big"><Han text={x.ko} /></span>
           <span className="tr">{tx(x.tr)}</span>
         </li>
       ))}
@@ -330,7 +331,7 @@ function DialogueView({ lesson, onNext }: { lesson: LessonT; onNext: () => void 
             <div key={k} className={`bubble ${l.who === 'A' ? 'left' : 'right'} ${l.who === role ? 'mine' : ''}`}>
               <div className="bubble-top">
                 <SpeakButton text={l.ko} />
-                <span className="ko big">{l.ko}</span>
+                <span className="ko big"><Han text={l.ko} /></span>
               </div>
               {showTr && <div className="muted">{tx(l.tr)}</div>}
             </div>
@@ -389,7 +390,7 @@ function Sentence({ s, si, open, setOpen, showTr }: {
             className={`part ${isOpen && open?.p === pi ? 'on' : ''}`}
             onClick={() => setOpen(isOpen && open?.p === pi ? null : { s: si, p: pi })}
           >
-            {p.ko}
+            <Han text={p.ko} />
           </button>
         ))}
         <SpeakButton text={s.ko} />

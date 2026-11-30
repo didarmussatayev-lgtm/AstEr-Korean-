@@ -1,3 +1,4 @@
+import { Han } from '../lib/pinyin';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Exercise, Text } from '../lib/types';
@@ -162,7 +163,7 @@ export function ExerciseRunner({ exercises, exam = false, startAt = 0, onPos, on
 
       {result && (
         <div className={`feedback ${result.ok ? 'ok' : 'bad'}`} role="status">
-          <b>{result.ok ? t('correct') : `${t('wrong')} ${result.correct}`.trim()}</b>
+          <b>{result.ok ? t('correct') : <>{t('wrong')} <Han text={result.correct} /></>}</b>
           {(e.type === 'choice' || e.type === 'cloze' || e.type === 'tf') && e.why && <p>{tx(e.why)}</p>}
           {!result.ok && (e.type === 'choice' || e.type === 'listen') && e.ref && MNEMONICS[e.ref] && (
             <p className="mnemo">
@@ -182,7 +183,7 @@ function Passage({ text }: { text: string }) {
   return (
     <div className="passage">
       <SpeakButton text={text} />
-      <p className="ko big">{text}</p>
+      <p className="ko big"><Han text={text} /></p>
     </div>
   );
 }
@@ -197,7 +198,7 @@ function Choice({
   return (
     <>
       {top}
-      {prompt && <h2 className={`prompt ${promptClass}`}>{prompt}</h2>}
+      {prompt && <h2 className={`prompt ${promptClass}`}><Han text={prompt} /></h2>}
       {sub && <p className="muted">{sub}</p>}
       <div className="options">
         {options.map((o, i) => {
@@ -218,7 +219,7 @@ function Choice({
                 onPick(i);
               }}
             >
-              {o}
+              <Han text={o} />
             </button>
           );
         })}
@@ -263,7 +264,7 @@ function Match({ ex, exam, onSubmit }: { ex: Extract<Exercise, { type: 'match' }
               disabled={done.includes(i)}
               onClick={() => { setSel(i); speak(p.ko); }}
             >
-              {p.ko}
+              <Han text={p.ko} />
             </button>
           ))}
         </div>
@@ -296,14 +297,14 @@ function Build({ ex, disabled, onSubmit }: { ex: Extract<Exercise, { type: 'buil
       <div className="answer-line ko" aria-live="polite">
         {words.map((w, i) => (
           <button type="button" key={i} className="chip" disabled={disabled} onClick={() => setChosen(chosen.filter((_, k) => k !== i))}>
-            {w}
+            <Han text={w} />
           </button>
         ))}
       </div>
       <div className="options row">
         {bank.map((b) => (
           <button type="button" key={b.id} className="chip ko" disabled={disabled || chosen.includes(b.id)} onClick={() => setChosen([...chosen, b.id])}>
-            {b.w}
+            <Han text={b.w} />
           </button>
         ))}
       </div>
