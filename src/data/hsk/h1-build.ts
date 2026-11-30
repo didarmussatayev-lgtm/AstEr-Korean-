@@ -30,6 +30,8 @@ export interface SectionSpec {
 }
 
 export interface Spec {
+  /** HSK level of the book (default 1) */
+  hsk?: number;
   n: number;
   emoji: string;
   title: L;
@@ -42,7 +44,7 @@ export interface Spec {
   exam: Exercise[];
 }
 
-export const tbAudio = (track: string) => `hsk/audio/h1/tb-${track}.mp3`;
+export const tbAudio = (track: string, hsk = 1) => `hsk/audio/h${hsk}/tb-${track}.mp3`;
 export const wbAudio = (track: string) => `hsk/audio/h1/wb-${track}.mp3`;
 
 /** words met so far (all lessons built in order): used to gloss the story word by word */
@@ -98,7 +100,7 @@ export function layout(s: Spec) {
         {
           type: 'script',
           title: l(`Слушаем текст ${i + 1}`, `Listen to text ${i + 1}`),
-          audio: tbAudio(t.audio),
+          audio: tbAudio(t.audio, s.hsk),
           lines: t.lines.map(([who, hz, py, ru, en]) => ({ who, ko: hz, py, tr: l(ru, en) })),
         },
         {

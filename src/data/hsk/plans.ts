@@ -1,5 +1,6 @@
 import type { PlanItem } from '../plan';
 import { h1PartAt, h1Plans } from './h1-specs';
+import { h3PartAt, h3Plans } from './h3-specs';
 import { tb2 } from './tb2';
 
 /** Teaching order of the HSK lessons (see the PlanItem legend in ../plan.ts). */
@@ -94,6 +95,7 @@ const withBook = (id: string, plan: PlanItem[]): PlanItem[] => {
 
 export const hskPlans: Record<string, PlanItem[]> = {
   ...h1Plans,
+  ...h3Plans,
   ...Object.fromEntries(Object.entries(h2Raw).map(([id, plan]) => [id, withBook(id, plan)])),
 };
 
@@ -119,5 +121,6 @@ const h2PartRaw: Record<string, number> = {
 /** part 2 starts after the same plan items as before, plus the texts of the book placed in front */
 export const hskPartAt: Record<string, number> = {
   ...h1PartAt,
+  ...h3PartAt,
   ...Object.fromEntries(Object.entries(h2PartRaw).map(([id, at]) => [id, at + (tb2[Number(id.slice(3))]?.texts.length ?? 0)])),
 };
