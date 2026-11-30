@@ -5,6 +5,7 @@ import { hskLevel } from '../series';
 import { trDict } from './tr-dict';
 import { trDict1 } from './tr-dict1';
 import { trDict2 } from './tr-dict2';
+import { trDict3 } from './tr-dict3';
 import { plainTr } from './plain-tr';
 import { tb2 } from './tb2';
 import { tbPronSections, tbSections } from './tb';
@@ -38,7 +39,7 @@ function withTr<T>(x: T): T {
   if (Array.isArray(x)) return x.map(withTr) as unknown as T;
   if (x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) {
     const o = x as Record<string, unknown>;
-    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? (trDict[o.en] ?? trDict1[o.en] ?? trDict2[o.en]) } as T;
+    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? (trDict[o.en] ?? trDict1[o.en] ?? trDict2[o.en] ?? trDict3[o.en]) } as T;
     return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, withTr(v)])) as T;
   }
   if (typeof x === 'string' && plainTr[x]) return { ru: x, ...plainTr[x] } as unknown as T;
