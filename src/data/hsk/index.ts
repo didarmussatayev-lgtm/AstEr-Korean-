@@ -1,11 +1,12 @@
-import type { Block, Exam, Lesson, L } from '../../lib/types';
-import { l } from '../helpers';
+import type { Exam, Lesson, L } from '../../lib/types';
 import type { BookUnit } from '../book';
 import { BOOK_PASS } from '../book';
 import { hskLevel } from '../series';
 import { trDict } from './tr-dict';
 import { trDict1 } from './tr-dict1';
-import { lessonTracks } from './audio';
+import { trDict2 } from './tr-dict2';
+import { tb2 } from './tb2';
+import { tbPronSections, tbSections } from './tb';
 import { buildUnit } from './h1-build';
 import { h1Specs } from './h1-specs';
 import { unit as h2_01 } from './h2-01';
@@ -35,29 +36,24 @@ function withTr<T>(x: T): T {
   if (Array.isArray(x)) return x.map(withTr) as unknown as T;
   if (x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) {
     const o = x as Record<string, unknown>;
-    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? (trDict[o.en] ?? trDict1[o.en]) } as T;
+    if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? (trDict[o.en] ?? trDict1[o.en] ?? trDict2[o.en]) } as T;
     return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, withTr(v)])) as T;
   }
   return x;
 }
 
-/** puts the recordings of the lesson (textbook and workbook) at the end of its first section */
-function withAudio(hsk: number, u: BookUnit): BookUnit {
-  const names = { tb: { ...l('Учебник', 'Textbook'), tr: 'Ders kitabı', kk: 'Оқулық' }, wb: { ...l('Рабочая тетрадь', 'Workbook'), tr: 'Çalışma kitabı', kk: 'Жұмыс дәптері' } };
-  const blocks: Block[] = (['tb', 'wb'] as const).flatMap((kind) =>
-    lessonTracks(hsk, kind, u.n).map((t): Block => ({
-      type: 'audio',
-      src: t.file,
-      title: { ru: `${names[kind].ru} · ${String(u.n).padStart(2, '0')}-${t.part}`, en: `${names[kind].en} · ${String(u.n).padStart(2, '0')}-${t.part}`, tr: `${names[kind].tr} · ${String(u.n).padStart(2, '0')}-${t.part}`, kk: `${names[kind].kk} · ${String(u.n).padStart(2, '0')}-${t.part}` },
-    })),
-  );
-  if (!blocks.length) return u;
-  const [first, ...rest] = u.lesson.theory;
-  return { ...u, lesson: { ...u.lesson, theory: [{ ...first, blocks: [...first.blocks, ...blocks] }, ...rest] } };
+/**
+ * HSK 2 follows the student book («HSK标准教程 2» 课本) first: the four texts of the lesson with their recordings and new words,
+ * then the notes, exercises and characters (from the workbook), then the pronunciation recordings of the book.
+ */
+function withTextbook(u: BookUnit): BookUnit {
+  const t = tb2[u.n];
+  if (!t) return u;
+  return { ...u, lesson: { ...u.lesson, theory: [...tbSections(2, u.n, t), ...u.lesson.theory, ...tbPronSections(2, u.n, t)] } };
 }
 
 const hsk2: BookUnit[] = [h2_01, h2_02, h2_03, h2_04, h2_05, h2_06, h2_07, h2_08, h2_09, h2_10, h2_11, h2_12, h2_13, h2_14, h2_15].map((u) => {
-  const w = withAudio(2, u);
+  const w = withTextbook(u);
   return { ...w, lesson: withTr(w.lesson), exam: withTr(w.exam) };
 });
 
