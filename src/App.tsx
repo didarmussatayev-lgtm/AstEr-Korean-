@@ -14,6 +14,7 @@ import { useCourse } from './lib/course';
 import { backend } from './lib/backend';
 import { AuthForm } from './components/AuthForm';
 import { Card } from './components/ui';
+import { PinyinToggle } from './lib/pinyin';
 
 export default function App() {
   const { t, tx, lang, setLang } = useI18n();
@@ -69,6 +70,7 @@ export default function App() {
         <NavLink to="/courses" className="course-chip" aria-label={t('chooseCourse')}>
           <span>{course.flag}</span> {course.native} <span className="caret">▾</span>
         </NavLink>
+        <PinyinToggle />
         <div className="lang" role="group" aria-label="Language">
           {(['ru', 'en', 'kk', 'tr'] as const).map((l) => (
             <button type="button" key={l} className={lang === l ? 'active' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>

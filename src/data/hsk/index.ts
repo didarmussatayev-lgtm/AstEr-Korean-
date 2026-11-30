@@ -5,10 +5,12 @@ import { hskLevel } from '../series';
 import { trDict } from './tr-dict';
 import { trDict1 } from './tr-dict1';
 import { trDict2 } from './tr-dict2';
+import { plainTr } from './plain-tr';
 import { tb2 } from './tb2';
 import { tbPronSections, tbSections } from './tb';
 import { buildUnit } from './h1-build';
 import { h1Specs } from './h1-specs';
+import { h3Specs } from './h3-specs';
 import { unit as h2_01 } from './h2-01';
 import { unit as h2_02 } from './h2-02';
 import { unit as h2_03 } from './h2-03';
@@ -39,6 +41,7 @@ function withTr<T>(x: T): T {
     if (typeof o.ru === 'string' && typeof o.en === 'string') return { ...o, tr: o.tr ?? (trDict[o.en] ?? trDict1[o.en] ?? trDict2[o.en]) } as T;
     return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, withTr(v)])) as T;
   }
+  if (typeof x === 'string' && plainTr[x]) return { ru: x, ...plainTr[x] } as unknown as T;
   return x;
 }
 
@@ -68,7 +71,13 @@ const hsk1: BookUnit[] = h1Specs.map((s) => {
   return { ...u, lesson: withTr(u.lesson), exam: withTr(u.exam) };
 });
 
-const books: HskBook[] = [{ hsk: 1, units: hsk1 }, { hsk: 2, units: hsk2 }];
+/** HSK 3 follows the textbook «HSK标准教程 3»: texts with recordings, words and notes */
+const hsk3: BookUnit[] = h3Specs.map((s) => {
+  const u = buildUnit(s);
+  return { ...u, lesson: withTr(u.lesson), exam: withTr(u.exam) };
+});
+
+const books: HskBook[] = [{ hsk: 1, units: hsk1 }, { hsk: 2, units: hsk2 }, { hsk: 3, units: hsk3 }];
 
 const lessonId = (hsk: number, n: number) => `h${hsk}-${String(n).padStart(2, '0')}`;
 
@@ -100,7 +109,12 @@ export const hskSections: HskSection[] = [
   ...books.map((b) => ({
     hsk: b.hsk,
     title: { ru: `HSK ${b.hsk}`, en: `HSK ${b.hsk}` },
-    blurb: b.hsk === 1
+    blurb: b.hsk === 3
+      ? {
+          ru: 'По учебнику «HSK标准教程 3»: тексты с записями, слова и пояснения по порядку книги. Экзамен на 90% после каждого урока.',
+          en: 'Following the «HSK Standard Course 3» textbook: texts with recordings, words and notes in the order of the book. A 90% exam after each lesson.',
+        }
+      : b.hsk === 1
       ? {
           ru: 'По учебнику «HSK标准教程 1»: тексты с записями, слова, пояснения, произношение и иероглифы — как в книге, по порядку. Экзамен на 90% после каждого урока.',
           en: 'Following the «HSK Standard Course 1» textbook: texts with recordings, words, notes, pronunciation and characters — in the order of the book. A 90% exam after each lesson.',

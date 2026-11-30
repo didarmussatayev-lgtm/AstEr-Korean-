@@ -21,4 +21,4 @@ export const unitNo = (level: number) => (level > HSK_BASE ? level % HSK_BASE : 
 export const hskOf = (level: number) => Math.floor(level / HSK_BASE);
 
 /** levels open from the start: level 1, unit 1 of the book, the first published lesson of each HSK level */
-export const FIRST_LEVELS = [1, BOOK_BASE + 1, hskLevel(1, 1), hskLevel(2, 1)];
+export const FIRST_LEVELS = [1, BOOK_BASE + 1, hskLevel(1, 1), hskLevel(2, 1), hskLevel(3, 1)];

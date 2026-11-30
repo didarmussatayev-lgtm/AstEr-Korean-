@@ -305,3 +305,10 @@ th { background: var(--brand-soft); }
 
 .ex-audio { width: 100%; margin-bottom: .6rem; }
 .py { color: var(--muted, #6b6b80); font-size: .9em; }
+
+/* pinyin above Chinese characters */
+ruby { ruby-position: over; ruby-align: center; }
+rt { font-size: .55em; font-weight: 400; color: var(--muted); letter-spacing: 0; font-family: system-ui, sans-serif; }
+.opt rt, .chip rt, .part rt { opacity: .9; }
+.py-toggle { border: 1px solid var(--line, #ddd); background: var(--surface); color: var(--muted); border-radius: 999px; min-width: 2rem; height: 2rem; font-size: 1rem; cursor: pointer; padding: 0 .4rem; }
+.py-toggle.active { background: var(--brand, #7c4dff); color: #fff; border-color: transparent; }
