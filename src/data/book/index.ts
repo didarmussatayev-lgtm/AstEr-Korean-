@@ -41,31 +41,38 @@ export interface BookUnit {
   exam: Exam['exercises'];
 }
 
-/** the recording of the whole unit from the textbook CD: public/book/uNN/audio.mp3 */
-const unitAudio = (n: number): Block => ({
-  type: 'audio',
-  src: `book/u${String(n).padStart(2, '0')}/audio.mp3`,
-  title: l(`Запись к юниту ${n} (диктор из учебника)`, `Unit ${n} recording (the textbook speaker)`),
-});
+/** the textbook CD of unit n (public/book/uNN/): the dialogue and the «listen and repeat sentence by sentence» drill */
+const unitFile = (n: number, name: 'dialogue' | 'drill') => `book/u${String(n).padStart(2, '0')}/${name}.mp3`;
 
 /**
- * puts the unit recording and the listening script (text + text-to-speech) right after the «listen» picture;
- * the recording goes first, the text below it
+ * puts the dialogue recording with its text, and then the listen-and-repeat recording, right after the «listen» picture;
+ * the text is shown below the recordings (the sentences are read aloud by text-to-speech as well)
  */
 const withScript = (u: BookUnit): BookUnit => {
   const script = scripts[u.n];
-  const audio = unitAudio(u.n);
+  const blocks: Block[] = [];
+  if (script && script.type === 'script') {
+    blocks.push({ ...script, title: l('Слушаем диалог (запись из учебника)', 'Listen to the dialogue (textbook recording)'), audio: unitFile(u.n, 'dialogue') });
+    blocks.push({
+      type: 'audio',
+      src: unitFile(u.n, 'drill'),
+      title: l('Слушаем и повторяем по одному предложению', 'Listen and repeat one sentence at a time'),
+      transcript: script.lines.map((x) => x.ko).join('\n'),
+    });
+  } else {
+    blocks.push({ type: 'audio', src: unitFile(u.n, 'dialogue'), title: l('Слушаем диалог (запись из учебника)', 'Listen to the dialogue (textbook recording)') });
+    blocks.push({ type: 'audio', src: unitFile(u.n, 'drill'), title: l('Слушаем и повторяем по одному предложению', 'Listen and repeat one sentence at a time') });
+  }
   let placed = false;
   const theory = u.lesson.theory.map((sec) => {
     const at = sec.blocks.findIndex((b: Block) => b.type === 'img' && /\/listen\.webp$/.test(b.src));
     if (at < 0) return sec;
     placed = true;
-    return { ...sec, blocks: [...sec.blocks.slice(0, at + 1), audio, ...(script ? [script] : []), ...sec.blocks.slice(at + 1)] };
+    return { ...sec, blocks: [...sec.blocks.slice(0, at + 1), ...blocks, ...sec.blocks.slice(at + 1)] };
   });
   if (!placed) {
-    // no «listen» picture in this unit: the recording opens the last section of the notes
     const last = theory.length - 1;
-    theory[last] = { ...theory[last], blocks: [audio, ...theory[last].blocks] };
+    theory[last] = { ...theory[last], blocks: [...blocks, ...theory[last].blocks] };
   }
   return { ...u, lesson: { ...u.lesson, theory } };
 };
