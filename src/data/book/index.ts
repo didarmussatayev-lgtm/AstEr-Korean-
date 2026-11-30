@@ -1,6 +1,7 @@
 import type { Exam, Lesson, L } from '../../lib/types';
 import type { Block } from '../../lib/types';
 import { scripts } from './scripts';
+import { l } from '../helpers';
 import { unit as u01 } from './u01';
 import { unit as u02 } from './u02';
 import { unit as u03 } from './u03';
@@ -40,15 +41,32 @@ export interface BookUnit {
   exam: Exam['exercises'];
 }
 
-/** puts the listening script (text + text-to-speech) right after the «listen» picture, which has no audio of its own */
+/** the recording of the whole unit from the textbook CD: public/book/uNN/audio.mp3 */
+const unitAudio = (n: number): Block => ({
+  type: 'audio',
+  src: `book/u${String(n).padStart(2, '0')}/audio.mp3`,
+  title: l(`Запись к юниту ${n} (диктор из учебника)`, `Unit ${n} recording (the textbook speaker)`),
+});
+
+/**
+ * puts the unit recording and the listening script (text + text-to-speech) right after the «listen» picture;
+ * the recording goes first, the text below it
+ */
 const withScript = (u: BookUnit): BookUnit => {
   const script = scripts[u.n];
-  if (!script) return u;
+  const audio = unitAudio(u.n);
+  let placed = false;
   const theory = u.lesson.theory.map((sec) => {
     const at = sec.blocks.findIndex((b: Block) => b.type === 'img' && /\/listen\.webp$/.test(b.src));
     if (at < 0) return sec;
-    return { ...sec, blocks: [...sec.blocks.slice(0, at + 1), script, ...sec.blocks.slice(at + 1)] };
+    placed = true;
+    return { ...sec, blocks: [...sec.blocks.slice(0, at + 1), audio, ...(script ? [script] : []), ...sec.blocks.slice(at + 1)] };
   });
+  if (!placed) {
+    // no «listen» picture in this unit: the recording opens the last section of the notes
+    const last = theory.length - 1;
+    theory[last] = { ...theory[last], blocks: [audio, ...theory[last].blocks] };
+  }
   return { ...u, lesson: { ...u.lesson, theory } };
 };
 
