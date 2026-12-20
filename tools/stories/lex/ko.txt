@@ -1,0 +1,696 @@
+# lemma | pos | ru | en | tr
+작다 | adj | маленький | small | küçük
+고양이 | n | кот, кошка | cat | kedi
+이다 | v | быть, являться (связка) | to be (copula) | olmak (bağlaç)
+배 | n | живот (배가 고프다 — быть голодным) | belly (배가 고프다 — to be hungry) | karın (배가 고프다 — aç olmak)
+고프다 | adj | голодный (о животе) | hungry | aç
+탁자 | n | стол | table | masa
+위 | n | верх, поверхность (위에 — на) | top (위에 — on) | üst (위에 — üzerinde)
+우유 | n | молоко | milk | süt
+있다 | v | быть, иметься; находиться | to exist, to have; to be (somewhere) | var olmak; bulunmak
+할머니 | n | бабушка | grandmother | büyükanne
+거 | n | вещь; «мой/твой» (сокращение от 것) | thing; one (short for 것) | şey; -inki (것'in kısalması)
+보다 | v | смотреть, видеть | to see, to look | görmek, bakmak
+마시다 | v | пить | to drink | içmek
+싶다 | v | хотеть (-고 싶다 — хотеть сделать) | to want (-고 싶다 — to want to) | istemek (-고 싶다 — -mek istemek)
+오다 | v | приходить | to come | gelmek
+말 | n | слово, речь (말하다 — говорить) | word, speech (말하다 — to speak) | söz, konuşma (말하다 — konuşmak)
+어디 | pron | где, куда | where | nerede
+슬프다 | adj | грустный | sad | üzgün
+진실 | n | правда, истина | truth | gerçek
+저 | pron | я (вежливо) | I (polite) | ben (saygılı)
+웃다 | v | смеяться, улыбаться | to laugh, to smile | gülmek
+조금 | adv | немного | a little | biraz
+주다 | v | давать | to give | vermek
+어느 | det | какой-то, какой (어느 날 — однажды) | which, some (어느 날 — one day) | hangi, bir (어느 날 — bir gün)
+날 | n | день | day | gün
+아침 | n | утро; завтрак | morning; breakfast | sabah; kahvaltı
+아주 | adv | очень | very | çok
+부엌 | n | кухня | kitchen | mutfak
+들어가다 | v | входить, заходить | to go in | içeri girmek
+크다 | adj | большой | big | büyük
+한 | det | один (счётное слово перед существительным) | one (before a noun) | bir
+잔 | n | стакан, чашка (счётное слово) | glass, cup (counter) | bardak, fincan (sayaç)
+그 | det | тот, этот | that, the | o, şu
+것 | n | вещь (зависимое существительное) | thing (dependent noun) | şey (bağımlı isim)
+아니다 | adj | не быть, не являться | to be not | değil olmak
+오래 | adv | долго | for a long time | uzun süre
+쳐다보다 | v | смотреть (пристально) | to look at, to stare | bakmak, dik dik bakmak
+그리고 | conj | и, а затем | and, then | ve, sonra
+생각 | n | мысль, думание (생각하다 — думать) | thought (생각하다 — to think) | düşünce (생각하다 — düşünmek)
+괜찮다 | adj | нормально, ничего страшного | OK, fine, all right | sorun değil, iyi
+그런데 | conj | но, а, кстати | but, by the way | ama, bu arada
+다 | adv | всё, полностью | all, completely | hepsi, tamamen
+때 | n | время, момент (когда) | time, when | zaman, -dığında
+컵 | n | стакан, чашка | cup | bardak
+비다 | v | быть пустым | to be empty | boş olmak
+묻다 | v | спрашивать | to ask | sormak
+내 | pron | мой (сокр. от 나의) | my | benim
+무섭다 | adj | страшный, бояться | scary, frightened | korkunç, korkmak
+죄송하다 | adj | извиняться, виноват | to be sorry | özür dilemek, pişman olmak
+매일 | adv | каждый день | every day | her gün
+그날 | n | тот день | that day | o gün
+깜빡 | adv | (забыть) на мгновение, вдруг | (forget) for a moment | bir an
+잊어버리다 | v | забыть (совсем) | to forget (completely) | tamamen unutmak
+너무 | adv | слишком, очень | too, very | çok, fazla
+집 | n | дом | house, home | ev
+안 | n | внутри | inside | iç, içeri
+찾아보다 | v | поискать | to look for | aramak, bir göz atmak
+자기 | pron | сам, себя | oneself | kendi, kendisi
+위하다 | v | ради, для (-을/를 위해 — для) | to do for the sake of (위해 — for) | uğruna (위해 — için)
+준비 | n | подготовка (준비하다 — готовить) | preparation (준비하다 — to prepare) | hazırlık (준비하다 — hazırlamak)
+놓다 | v | класть, оставлять | to put, to place | koymak
+이 | det | этот | this | bu
+나 | pron | я | I | ben
+되다 | v | становиться, получаться | to become | olmak
+하다 | v | делать | to do | yapmak
+하지만 | conj | но, однако | but, however | ama, ancak
+냄새 | n | запах | smell | koku
+좋다 | adj | хороший, приятный | good, nice | iyi
+참다 | v | терпеть, сдерживаться | to endure, to hold back | katlanmak, tutmak
+수 | n | способность, возможность (-ㄹ 수 있다 — мочь) | way, ability (-ㄹ 수 있다 — can) | olasılık, yetenek (-ㄹ 수 있다 — -ebilmek)
+없다 | adj | не быть, отсутствовать | to not exist, to not have | yok olmak
+모금 | n | глоток | sip, mouthful | yudum
+두 | det | два (перед существительным) | two (before a noun) | iki
+텅 | adv | (пусто) совершенно | (empty) completely | bomboş
+버리다 | v | выбрасывать; (после глагола) — «совсем, до конца» | to throw away; (after a verb) — completely | atmak; (fiilden sonra) — tamamen
+잠시 | adv | ненадолго, на мгновение | for a moment | kısa süre
+후 | n | после, спустя | after, later | sonra
+돌아오다 | v | возвращаться | to come back | geri gelmek
+부드럽다 | adj | мягкий, нежный | soft, gentle | yumuşak
+목소리 | n | голос | voice | ses
+누구 | pron | кто | who | kim
+소파 | n | диван | sofa | kanepe
+밑 | n | низ, под (밑에 — под) | bottom (밑에 — under) | alt (밑에 — altında)
+숨다 | v | прятаться | to hide | saklanmak
+그러다 | v | так делать, так поступать | to do so | öyle yapmak
+화 | n | гнев (화를 내다 — сердиться) | anger (화를 내다 — to get angry) | öfke (화를 내다 — kızmak)
+내다 | v | выпускать, проявлять (화를 내다 — сердиться) | to put out, to show (화를 내다 — to get angry) | çıkarmak, göstermek (화를 내다 — kızmak)
+않다 | v | не (вспомогательный глагол отрицания) | not (auxiliary negation verb) | -me (olumsuzluk yardımcı fiili)
+오히려 | adv | наоборот, скорее | rather, on the contrary | aksine
+안다 | v | обнимать | to hug | kucaklamak
+말씀 | n | слова, речь (уважит.) | words (honorific) | söz (saygılı)
+너 | pron | ты | you | sen
+잘못 | n | ошибка, вина | mistake, fault | hata, kusur
+솔직하다 | adj | искренний, откровенный | honest, frank | dürüst, açık sözlü
+그것 | pron | это, то | that thing | o şey
+제일 | adv | самый, больше всего | the most | en
+중요 | n | важность (중요하다 — важный) | importance (중요하다 — important) | önem (중요하다 — önemli)
+잊다 | v | забывать | to forget | unutmak
+밥그릇 | n | миска для еды | food bowl | yemek kabı
+채우다 | v | наполнять | to fill | doldurmak
+몹시 | adv | очень, крайне | extremely | son derece
+구석구석 | n | каждый уголок | every corner | her köşe
+돌아다니다 | v | бродить, ходить повсюду | to wander around | dolaşmak
+발견 | n | обнаружение (발견하다 — обнаружить) | discovery (발견하다 — to discover) | keşif (발견하다 — keşfetmek)
+방금 | adv | только что | just now | az önce
+자신 | n | сам, себя | oneself | kendisi
+따르다 | v | наливать; следовать | to pour; to follow | dökmek; izlemek
+만지다 | v | трогать | to touch | dokunmak
+이거 | pron | это (разг.) | this (colloquial) | bu (konuşma dili)
+속 | n | внутренность; (속으로 — про себя) | inside; (속으로 — to oneself) | iç; (속으로 — içinden)
+그렇다 | adj | быть таким, так | to be so | öyle olmak
+고소하다 | adj | ароматный, вкусный (о запахе молока, орехов) | nutty, savoury, tasty | lezzetli, hoş kokulu
+유혹 | n | соблазн | temptation | cazibe, ayartma
+결국 | adv | в конце концов | in the end | sonunda
+의자 | n | стул | chair | sandalye
+올라가다 | v | подниматься, залезать | to go up, to climb | çıkmak
+말다 | v | прекращать; (-고 말다 — в итоге сделать) | to stop; (-고 말다 — to end up doing) | bırakmak; (-고 말다 — sonunda yapmak)
+또 | adv | ещё, снова | again, also | yine, ayrıca
+정신 | n | сознание, ум (정신을 차리다 — прийти в себя) | mind (정신을 차리다 — to come to oneself) | akıl, bilinç (정신을 차리다 — kendine gelmek)
+차리다 | v | собраться, накрыть (정신을 차리다 — прийти в себя) | to prepare, to pull oneself together | toparlamak, hazırlamak
+이미 | adv | уже | already | zaten
+앞 | n | перед, впереди | front | ön
+멈추다 | v | останавливаться | to stop | durmak
+서다 | v | стоять, останавливаться | to stand, to stop | durmak, ayakta durmak
+높이다 | v | повышать | to raise | yükseltmek
+아무 | pron | никакой, любой (아무도 — никто) | any (아무도 — nobody) | hiçbir, herhangi (아무도 — hiç kimse)
+찾다 | v | искать, находить | to look for, to find | aramak, bulmak
+못하다 | v | не мочь, не уметь | to be unable | yapamamak
+바라다 | v | надеяться, желать | to hope, to wish | ummak, dilemek
+심장 | n | сердце (орган) | heart | kalp
+쿵쿵 | adv | бум-бум (стук сердца) | thump-thump | küt küt
+뛰다 | v | прыгать, бежать; биться (о сердце) | to run, to jump; to beat (heart) | koşmak, zıplamak; atmak (kalp)
+느끼다 | v | чувствовать | to feel | hissetmek
+용기 | n | смелость | courage | cesaret
+나가다 | v | выходить | to go out | çıkmak
+못 | adv | не мочь (отрицание возможности) | cannot (negation of ability) | -emem (yeterlik olumsuzu)
+정말 | adv | действительно, очень | really | gerçekten
+바라보다 | v | смотреть, глядеть | to gaze at | bakmak, seyretmek
+미소 | n | улыбка | smile | gülümseme
+짓다 | v | строить, делать (미소를 짓다 — улыбнуться) | to make (미소를 짓다 — to smile) | yapmak (미소를 짓다 — gülümsemek)
+인정 | n | признание (인정하다 — признавать) | acknowledgement (인정하다 — to admit) | kabul (인정하다 — kabul etmek)
+데 | n | место, случай (зависимое сущ.) | place, case (dependent noun) | yer, durum (bağımlı isim)
+필요 | n | необходимость (필요하다 — нужно) | need (필요하다 — to be necessary) | ihtiyaç (필요하다 — gerekli olmak)
+샅샅이 | adv | тщательно, везде | thoroughly, everywhere | iyice, her yerde
+뒤지다 | v | рыться, обшаривать | to rummage, to search | karıştırmak
+큼직하다 | adj | большущий | quite big | iri, kocaman
+식사 | n | еда, приём пищи | meal | yemek
+곁들이다 | v | подавать в добавление, сочетать | to serve along with | yanında sunmak
+손대다 | v | трогать, прикасаться | to lay a hand on | dokunmak, el sürmek
+몫 | n | доля, часть | share, portion | pay
+되뇌다 | v | повторять про себя | to repeat to oneself | kendi kendine tekrarlamak
+그러나 | conj | но, однако | but, however | fakat, ancak
+구수하다 | adj | ароматный, душистый | savoury, aromatic | hoş kokulu, lezzetli
+어찌나 | adv | до чего, так (сильно) | so very | o kadar ki
+망설이다 | v | колебаться | to hesitate | tereddüt etmek
+끝 | n | конец | end | son
+끝내 | adv | в конце концов, до конца | in the end | sonunda
+뛰어오르다 | v | вскочить, запрыгнуть | to jump up | zıplamak
+바닥 | n | дно, пол | bottom, floor | taban, zemin
+방울 | n | капля | drop | damla
+남다 | v | оставаться | to remain | kalmak
+걸음 | n | шаг | step | adım
+노여움 | n | гнев, обида | anger, resentment | öfke, kırgınlık
+섞이다 | v | смешиваться | to be mixed | karışmak
+소동 | n | суматоха, шум | commotion | kargaşa
+가라앉다 | v | утихать, оседать | to subside, to sink | yatışmak, batmak
+기다리다 | v | ждать | to wait | beklemek
+방망이 | n | дубинка, колотушка (방망이질 — колотиться) | club (방망이질 — pounding) | sopa (방망이질 — küt küt atmak)
+치다 | v | бить, ударять | to hit | vurmak
+가운데 | n | середина, среди | middle, among | orta, arasında
+고개 | n | голова (шея), перевал | head (neck), pass | baş, boyun
+떨구다 | v | опускать (голову) | to drop, to lower | eğmek, düşürmek
+채 | n | в том состоянии, (-ㄴ 채 — оставаясь…) | as it is, (-ㄴ 채 — while remaining…) | ...-miş halde
+걷다 | v | идти пешком, ходить | to walk | yürümek
+나오다 | v | выходить | to come out | çıkmak
+털어놓다 | v | признаться, открыться | to confess, to open up | itiraf etmek, açılmak
+진심 | n | искренность, настоящие чувства | sincerity | içtenlik
+오래도록 | adv | подолгу | for a long time | uzun süre
+얼굴 | n | лицо | face | yüz
+가득 | adv | полно, до краёв | full, fully | dopdolu
+쯤 | n | примерно, около | about | yaklaşık
+입 | n | рот | mouth | ağız
+다물다 | v | закрывать (рот) | to close (the mouth) | kapatmak (ağzı)
+순간 | n | мгновение | moment | an
+진정하다 | adj | настоящий, истинный | genuine, true | gerçek, hakiki
+어떤 | det | какой-то, какой | some, which kind of | bazı, hangi
+비밀 | n | тайна, секрет | secret | sır
+값지다 | adj | ценный | valuable | değerli
+법 | n | закон, правило, порядок вещей | law, rule, the way things are | kural, yasa
+빵 | n | хлеб, булка | bread | ekmek
+맛있다 | adj | вкусный | delicious | lezzetli
+강아지 | n | щенок, собачка | puppy | köpek yavrusu
+먹다 | v | есть, кушать | to eat | yemek
+기쁘다 | adj | радостный | glad | sevinçli
+친구 | n | друг | friend | arkadaş
+가지다 | v | иметь, брать (с собой) | to have, to take | sahip olmak, almak
+학교 | n | школа | school | okul
+가다 | v | идти, ехать | to go | gitmek
+빨리 | adv | быстро | quickly | çabuk
+길모퉁이 | n | угол улицы | street corner | sokak köşesi
+마르다 | v | быть худым; высыхать | to be thin; to dry | zayıf olmak; kurumak
+보이다 | v | быть видным, казаться | to be seen, to seem | görünmek
+그래서 | conj | поэтому | so, therefore | bu yüzden
+반 | n | половина | half | yarım
+자르다 | v | резать, разрезать | to cut | kesmek
+한쪽 | n | одна сторона, одна часть | one side, one part | bir taraf
+꼬리 | n | хвост | tail | kuyruk
+고맙다 | adj | благодарный (спасибо) | thankful | minnettar
+따라다니다 | v | ходить следом | to follow around | peşinden gitmek
+춥다 | adj | холодный (о погоде), мёрзнуть | cold | soğuk, üşümek
+겨울 | n | зима | winter | kış
+가방 | n | сумка, рюкзак | bag | çanta
+넣다 | v | класть внутрь | to put in | koymak (içine)
+떨다 | v | дрожать | to tremble | titremek
+갈비뼈 | n | ребро | rib | kaburga
+정도 | n | степень, мера | degree, extent | derece
+달다 | v | просить; (달라고 — просить дать) | to ask for (달라고 — to ask to give) | istemek
+눈 | n | глаз; снег | eye; snow | göz; kar
+유일 | n | единственный | the only | tek
+음식 | n | еда, пища | food | yiyecek
+많이 | adv | много | a lot | çok
+그냥 | adv | просто так | just, as it is | öylesine
+옆 | n | рядом, бок | side, next to | yan
+앉다 | v | садиться, сидеть | to sit | oturmak
+더 | adv | ещё, больше | more | daha
+쪽 | n | сторона, часть | side, part | taraf
+새 | n | птица | bird | kuş
+나다 | v | появляться, возникать | to occur, to come out | çıkmak, ortaya çıkmak
+무릎 | n | колено | knee | diz
+머리 | n | голова, волосы | head, hair | baş, saç
+올려놓다 | v | положить сверху | to put on top | üstüne koymak
+평소 | n | обычное время (평소보다 — чем обычно) | usual times (평소보다 — than usual) | normal zaman (평소보다 — normalden)
+적다 | adj | малочисленный, мало | few, little | az
+행복 | n | счастье (행복하다 — счастливый) | happiness (행복하다 — happy) | mutluluk (행복하다 — mutlu)
+저녁 | n | вечер; ужин | evening; dinner | akşam; akşam yemeği
+문 | n | дверь | door | kapı
+둘 | num | два (отдельно) | two | iki
+번 | n | раз (счётное слово) | time (counter) | kez, defa
+헤어지다 | v | расставаться | to part | ayrılmak
+죽다 | v | умирать (죽겠다 — до смерти хочется) | to die (죽겠다 — I'm dying to) | ölmek (죽겠다 — çok istemek)
+추위 | n | холод | the cold | soğuk
+덜덜 | adv | (дрожать) мелко | (shivering) | tir tir
+띄다 | v | бросаться в глаза (눈에 띄다) | to catch the eye (눈에 띄다) | göze çarpmak (눈에 띄다)
+만큼 | n | столько же, настолько (как) | as much as | kadar
+구걸 | n | попрошайничество (구걸하다 — просить милостыню) | begging (구걸하다 — to beg) | dilencilik (구걸하다 — dilenmek)
+다만 | adv | лишь, только | only, just | yalnızca
+슬픔 | n | печаль | sadness | üzüntü
+뿐 | n | только, лишь | only, just | sadece
+내내 | adv | всё время, всё это время | throughout | boyunca
+지나가다 | v | проходить мимо | to pass by | geçip gitmek
+탓 | n | вина, причина (탓하다 — винить) | blame (탓하다 — to blame) | suç (탓하다 — suçlamak)
+발걸음 | n | шаги, походка | step, pace | adım
+떨어지다 | v | падать, отрываться | to fall, to come off | düşmek, ayrılmak
+쪼그리다 | v | присесть на корточки | to squat | çömelmek
+쪼개다 | v | раскалывать, делить | to split | bölmek, yarmak
+다음 | n | следующий, потом | next, after | sonraki
+내밀다 | v | протягивать | to stretch out | uzatmak
+몇 | det | сколько, несколько | how many, some | kaç, birkaç
+초 | n | секунда | second | saniye
+만 | n | (몇 초 만에 — всего за несколько секунд) | (몇 초 만에 — in just a few seconds) | (몇 초 만에 — sadece birkaç saniyede)
+치우다 | v | убирать, прибирать | to clear away | kaldırmak, temizlemek
+듯이 | n | как будто | as if | sanki
+기대다 | v | прислоняться, опираться | to lean on | yaslanmak
+훨씬 | adv | гораздо | much more | çok daha
+이상 | n | странность; (이상하다 — странный) | strangeness (이상하다 — strange) | tuhaflık (이상하다 — tuhaf)
+몸 | n | тело | body | vücut
+가볍다 | adj | лёгкий | light | hafif
+돌아가다 | v | возвращаться, идти обратно | to go back | geri gitmek
+흔들다 | v | махать, качать | to shake, to wave | sallamak
+뒤 | n | сзади, после | back, after | arka, sonra
+한시 | n | (한시도 — ни на минуту) | (한시도 — not even for a moment) | (한시도 — bir an bile)
+단짝 | n | закадычный друг | close friend | can ciğer dost
+살 | n | плоть, кожа, мясо | flesh | et, ten
+에다 | v | вырезать, резать (살을 에는 — пронизывающий) | to cut (살을 에는 — biting) | kesmek (살을 에는 — dondurucu)
+덩이 | n | комок, кусок | lump, chunk | parça, topak
+깊숙이 | adv | глубоко | deeply | derinlere
+향하다 | v | направляться, быть обращённым | to head for | yönelmek
+허기 | n | голод, чувство голода | hunger | açlık hissi
+지다 | v | (허기가 지다 — проголодаться), проиграть; закатываться | (허기가 지다 — to get hungry); to lose | (허기가 지다 — acıkmak); kaybetmek
+어서 | adv | скорее | quickly | çabuk
+한입 | n | один укус | a mouthful | bir ısırık
+베다 | v | резать, откусывать | to cut, to bite off | kesmek, ısırmak
+물다 | v | кусать, держать во рту | to bite | ısırmak, ağzında tutmak
+하나하나 | n | каждый по одному | one by one | tek tek
+앙상하다 | adj | костлявый, тощий | bony, skinny | bir deri bir kemik
+말없이 | adv | молча | silently | sessizce
+끼니 | n | приём пищи, еда | meal | öğün
+지나치다 | v | проходить мимо; чрезмерный | to pass by; excessive | geçmek; aşırı
+하나 | num | один | one | bir
+나무라다 | v | упрекать, бранить | to scold | azarlamak
+터 | n | (-ㄹ 터이다 — вероятно, должен) | (-ㄹ 터이다 — it is likely) | (-ㄹ 터이다 — muhtemelen)
+마음속 | n | в душе, в сердце | in one's heart | gönlünde
+무어 | pron | что (-ㄴ가 — что-то) | what (무언가 — something) | ne (무언가 — bir şey)
+붙잡다 | v | хватать, удерживать | to grab, to hold | yakalamak, tutmak
+건네다 | v | передавать, протягивать | to hand over | uzatmak, vermek
+순식간 | n | мгновение | an instant | göz açıp kapayıncaya kadar
+삼키다 | v | глотать, проглатывать | to swallow | yutmak
+마치 | adv | как будто | as if | sanki
+약속 | n | обещание, договорённость | promise | söz, anlaşma
+맺다 | v | заключать, завязывать | to form, to tie | kurmak, bağlamak
+얹다 | v | класть на, возлагать | to place on top | üstüne koymak
+여느 | det | обычный, всякий другой | ordinary, any other | sıradan
+마음 | n | сердце, душа | heart, mind | gönül, kalp
+적 | n | опыт, случай (-ㄴ 적이 있다 — случалось) | experience (-ㄴ 적이 있다 — to have done) | deneyim (-ㄴ 적이 있다 — -mış olmak)
+떼다 | v | отделять, отрывать | to detach | ayırmak
+벗 | n | друг (книжн.) | friend (literary) | dost
+나누다 | v | делить, делиться | to divide, to share | paylaşmak, bölmek
+진정 | n | настоящий (진정으로 — по-настоящему) | genuine (진정으로 — truly) | gerçek (진정으로 — gerçekten)
+비 | n | дождь | rain | yağmur
+밖 | n | снаружи | outside | dışarı
+이리 | adv | сюда | here, this way | buraya
+물 | n | вода | water | su
+자다 | v | спать | to sleep | uyumak
+해 | n | солнце; год | sun; year | güneş; yıl
+뜨다 | v | подниматься (о солнце), всплывать | to rise | doğmak, yükselmek
+노래 | n | песня (노래하다 — петь) | song (노래하다 — to sing) | şarkı (노래하다 — şarkı söylemek)
+마리 | n | счётное слово для животных | counter for animals | hayvan sayacı
+나무 | n | дерево | tree | ağaç
+아래 | n | низ, под | below, under | alt
+젖다 | v | промокнуть | to get wet | ıslanmak
+창문 | n | окно | window | pencere
+도와주다 | v | помогать | to help | yardım etmek
+상자 | n | коробка | box | kutu
+낡다 | adj | старый, ветхий | old, worn | eski, yıpranmış
+옷 | n | одежда | clothes | giysi
+손 | n | рука (кисть) | hand | el
+따뜻하다 | adj | тёплый | warm | sıcak, ılık
+새다 | v | протекать; (밤새다 — не спать всю ночь) | to leak; (밤새다 — to stay up all night) | sızmak; (밤새다 — sabahlamak)
+밤새다 | v | всю ночь | all night | bütün gece
+그치다 | v | прекращаться | to stop | dinmek
+내리다 | v | идти (о дожде/снеге); спускаться | to fall (rain/snow); to get off | yağmak; inmek
+정원 | n | сад | garden | bahçe
+피하다 | v | избегать, укрываться | to avoid, to take shelter | kaçınmak, sığınmak
+막다 | v | преграждать, защищать | to block, to protect | engellemek
+흠뻑 | adv | насквозь, до нитки | thoroughly (wet) | sırılsıklam
+잠 | n | сон | sleep | uyku
+맞다 | v | подходить; (비를 맞다 — промокнуть под дождём) | to be right; (비를 맞다 — to get rained on) | doğru olmak; (비를 맞다 — yağmura yakalanmak)
+불쌍하다 | adj | жалкий, бедный | pitiful, poor | zavallı
+데리다 | v | брать с собой (데리러 — чтобы забрать) | to take along (데리러 — to pick up) | yanında götürmek
+난로 | n | печка, обогреватель | stove, heater | soba
+불 | n | огонь | fire | ateş
+타다 | v | гореть; садиться (в транспорт) | to burn; to ride | yanmak; binmek
+지나다 | v | проходить (о времени), миновать | to pass | geçmek
+들다 | v | поднимать; входить (о чувстве); (잠이 들다 — заснуть) | to lift; to enter | kaldırmak; girmek
+환하다 | adj | светлый, яркий | bright | aydınlık
+길다 | adj | длинный | long | uzun
+부르다 | v | звать; петь | to call; to sing | çağırmak; şarkı söylemek
+방법 | n | способ | method, way | yöntem
+쉬다 | v | отдыхать | to rest | dinlenmek
+쏟아지다 | v | литься, хлынуть | to pour down | boşanmak, dökülmek
+나뭇가지 | n | ветка | branch | dal
+듬성듬성 | adv | редко, негусто | sparsely | seyrek
+깃털 | n | перья | feather | tüy
+창가 | n | у окна | by the window | pencere kenarı
+빗줄기 | n | струи дождя | streaks of rain | yağmur çizgileri
+조그맣다 | adj | крошечный | tiny | minik
+덩어리 | n | комок | lump | yumak
+깔다 | v | расстилать, подстилать | to spread | sermek
+소나기 | n | ливень | downpour | sağanak
+뛰어나가다 | v | выбежать | to run out | dışarı koşmak
+데려오다 | v | привести (кого-то) | to bring (someone) | getirmek (birini)
+타닥타닥 | adv | потрескивая | crackling | çıtır çıtır
+소리 | n | звук | sound | ses
+불꽃 | n | пламя, искры | flame, spark | alev, kıvılcım
+손가락 | n | палец | finger | parmak
+물방울 | n | капля воды | water drop | su damlası
+개 | n | счётное слово (штуки); собака | counter (items); dog | adet; köpek
+떨어뜨리다 | v | ронять, капать | to drop | düşürmek
+얼마 | n | сколько (по времени/цене); недолго | how much, a short time | ne kadar, kısa süre
+곤히 | adv | крепко, безмятежно (спать) | soundly | deliksiz (uyumak)
+잠들다 | v | заснуть | to fall asleep | uykuya dalmak
+이튿날 | n | на следующий день | the next day | ertesi gün
+햇살 | n | солнечные лучи | sunlight | güneş ışığı
+방 | n | комната | room | oda
+창틀 | n | оконная рама, подоконник | window frame, sill | pencere pervazı
+날아오르다 | v | взлетать | to fly up | havalanmak
+시작 | n | начало (시작하다 — начинать) | beginning (시작하다 — to start) | başlangıç (시작하다 — başlamak)
+구하다 | v | спасать; искать, добывать | to save; to seek | kurtarmak; aramak
+아이 | n | ребёнок | child | çocuk
+고마움 | n | благодарность | gratitude | minnettarlık
+전하다 | v | передавать, сообщать | to convey | iletmek
+밤새 | adv | за ночь, всю ночь | overnight | bütün gece
+줄 | n | верёвка, линия; (-ㄹ 줄 알다 — уметь) | rope, line; (-ㄹ 줄 알다 — to know how to) | ip, sıra; (-ㄹ 줄 알다 — -mesini bilmek)
+모르다 | v | не знать | to not know | bilmemek
+구석 | n | угол, уголок | corner | köşe
+웅크리다 | v | съёжиться, свернуться | to curl up | büzülmek
+성기다 | adj | редкий, негустой | sparse | seyrek
+잎사귀 | n | листья, листва | leaf | yaprak
+거의 | adv | почти | almost | neredeyse
+힘 | n | сила | strength | güç
+불면 | n | бессонница | insomnia | uykusuzluk
+시달리다 | v | страдать, мучиться | to be tormented | eziyet çekmek
+지켜보다 | v | наблюдать, следить | to watch | izlemek
+뭉치 | n | комок, свёрток | bundle, lump | yumak
+들어오다 | v | входить, попадать (в поле зрения) | to come in | içeri girmek
+한순간 | n | один миг | an instant | bir an
+주저 | n | колебание (주저하다 — колебаться) | hesitation (주저하다 — to hesitate) | tereddüt (주저하다 — tereddüt etmek)
+장대비 | n | проливной дождь | pouring rain | sağanak yağmur
+뛰쳐나가다 | v | выскочить, выбежать | to rush out | fırlamak
+조난 | n | бедствие, потерпевший (조난자 — терпящий бедствие) | distress (조난자 — a victim in distress) | kaza, felaket (조난자 — kazazede)
+탁탁 | adv | потрескивая | crackling | çıtır çıtır
+타오르다 | v | пылать | to blaze | alevlenmek
+곁 | n | рядом, подле | beside | yan
+내려놓다 | v | опустить, положить | to put down | indirmek, bırakmak
+목 | n | горло, шея | throat, neck | boğaz, boyun
+축이다 | v | смочить (목을 축이다 — утолить жажду) | to moisten (목을 축이다 — to quench one's thirst) | ıslatmak (목을 축이다 — susuzluğunu gidermek)
+손끝 | n | кончик пальца | fingertip | parmak ucu
+이윽고 | adv | вскоре, наконец | before long | sonunda, az sonra
+떨리다 | v | дрожать | to tremble | titremek
+가만히 | adv | тихо, неподвижно | quietly, still | sessizce, hareketsiz
+올라앉다 | v | усесться наверху | to perch up | üstüne oturmak
+갚다 | v | отдавать (долг) | to repay | geri ödemek
+빚 | n | долг | debt | borç
+친절 | n | доброта, любезность | kindness | nezaket
+아무리 | adv | как бы ни, сколько бы ни | however much | ne kadar olursa olsun
+사소하다 | adj | пустяковый, мелкий | trivial | önemsiz
+언젠가 | adv | когда-нибудь | someday | bir gün
+반드시 | adv | непременно, обязательно | surely | mutlaka
+메아리 | n | эхо | echo | yankı
+물고기 | n | рыба | fish | balık
+강 | n | река | river | nehir
+살다 | v | жить | to live | yaşamak
+바다 | n | море | sea | deniz
+엄마 | n | мама | mum | anne
+무서워하다 | v | бояться | to be afraid of | korkmak
+빨갛다 | adj | красный | red | kırmızı
+파랗다 | adj | синий, голубой | blue | mavi
+예쁘다 | adj | красивый, милый | pretty | güzel
+이제 | adv | теперь, уже | now | artık
+옛날 | n | давние времена | old days | eski zamanlar
+조용하다 | adj | тихий, спокойный | quiet | sessiz
+같다 | adj | одинаковый, такой же | same, like | aynı, gibi
+헤엄치다 | v | плавать | to swim | yüzmek
+바로 | adv | именно, прямо | exactly, right | tam
+대답 | n | ответ (대답하다 — отвечать) | answer (대답하다 — to answer) | cevap (대답하다 — cevap vermek)
+용감하다 | adj | смелый | brave | cesur
+같이 | adv | вместе | together | birlikte
+여러 | det | несколько, многие | several, many | birçok
+가지 | n | вид, сорт (счётное) | kind, sort | tür, çeşit
+색깔 | n | цвет | colour | renk
+반짝이다 | v | блестеть, сверкать | to sparkle | parıldamak
+세상 | n | мир, свет | world | dünya
+모든 | det | все, всякий | all, every | tüm, her
+돌 | n | камень | stone | taş
+알다 | v | знать | to know | bilmek
+생활 | n | жизнь, быт | life, living | hayat, yaşam
+좋아하다 | v | любить, нравиться | to like | sevmek
+무엇 | pron | что | what | ne
+궁금하다 | adj | любопытно, интересно (узнать) | curious | merak etmek
+많다 | adj | многочисленный, много | many, much | çok
+넓다 | adj | широкий, просторный | wide | geniş
+변하다 | v | меняться | to change | değişmek
+곳 | n | место | place | yer
+그곳 | n | то место | that place | orası
+움직이다 | v | двигаться | to move | hareket etmek
+자리 | n | место (сидение), положение | place, seat | yer, koltuk
+이렇다 | adj | быть таким (вот) | to be like this | böyle olmak
+길 | n | дорога, путь | road, way | yol
+잃어버리다 | v | потерять | to lose | kaybetmek
+하루 | n | один день | one day | bir gün
+종일 | n | весь день (하루 종일 — целый день) | all day (하루 종일 — all day long) | bütün gün (하루 종일 — gün boyu)
+아무것 | pron | что-либо, ничто (아무것도 — ничего) | anything (아무것도 — nothing) | hiçbir şey (아무것도 — hiçbir şey)
+무슨 | det | какой (вопрос) | what kind of | ne tür
+일 | n | дело, работа, событие | thing, work, matter | iş, olay
+이야기 | n | рассказ, разговор (이야기하다 — рассказывать) | story, talk (이야기하다 — to talk) | hikâye, konuşma (이야기하다 — konuşmak)
+듣다 | v | слушать, слышать | to listen, to hear | dinlemek, duymak
+처음 | n | начало, впервые | beginning, first time | ilk, ilk kez
+항상 | adv | всегда | always | her zaman
+함께 | adv | вместе | together | birlikte
+춤추다 | v | танцевать | to dance | dans etmek
+햇빛 | n | солнечный свет | sunlight | güneş ışığı
+돌멩이 | n | камешек | pebble | çakıl taşı
+뿌리 | n | корень | root | kök
+평화 | n | мир, покой | peace | barış
+끝없이 | adv | бесконечно | endlessly | sonsuzca
+가슴 | n | грудь, сердце | chest, heart | göğüs, kalp
+철렁 | adv | (сердце) ёкнуло | (heart) sinks | (kalp) çarpmak
+이런 | det | такой (этот) | such, this kind of | böyle
+잃다 | v | терять, лишаться | to lose | kaybetmek
+걱정 | n | беспокойство (걱정스럽다 — тревожный) | worry (걱정스럽다 — worried) | endişe (걱정스럽다 — endişeli)
+알아차리다 | v | заметить, догадаться | to notice | fark etmek
+겁 | n | страх, испуг | fear | korku
+늘 | adv | всегда | always | daima
+머무르다 | v | оставаться, задерживаться | to stay | kalmak
+민물 | n | пресная вода | fresh water | tatlı su
+짠물 | n | солёная вода | salt water | tuzlu su
+경계 | n | граница | border | sınır
+넘다 | v | переходить, превышать | to cross, to exceed | geçmek, aşmak
+주위 | n | вокруг, окрестность | surroundings | çevre
+온갖 | det | всевозможный | all kinds of | her türlü
+황금빛 | n | золотой цвет | golden colour | altın rengi
+미끄러지다 | v | скользить | to slide | kaymak
+그제야 | adv | только тогда | only then | ancak o zaman
+두려움 | n | страх, боязнь | fear | korku
+자체 | n | сам по себе | itself | kendisi
+깨닫다 | v | осознать, понять | to realise | fark etmek, kavramak
+고요 | n | тишина, покой | stillness | sessizlik
+왕국 | n | королевство | kingdom | krallık
+훤히 | adv | ясно, отчётливо | clearly | açıkça
+평온 | n | спокойствие | calm | huzur
+삶 | n | жизнь | life | yaşam
+소중히 | adv | бережно, дорожа | preciously | değer vererek
+여기다 | v | считать, воспринимать | to regard as | saymak, görmek
+물살 | n | течение воды | current | su akıntısı
+끝나다 | v | заканчиваться | to end | bitmek
+아득히 | adv | далеко, смутно | far away, vaguely | çok uzakta
+내려앉다 | v | опуститься, осесть | to sink down | çökmek
+얼어붙다 | v | замёрзнуть, оцепенеть | to freeze | donmak
+간절하다 | adj | горячий, искренний (о желании) | earnest, eager | içten, yürekten
+바람 | n | желание, надежда; ветер | wish; wind | dilek; rüzgâr
+괴롭히다 | v | мучить, донимать | to torment | eziyet etmek
+심란하다 | adj | смятённый, обеспокоенный | upset, troubled | tedirgin
+기색 | n | вид, признак (выражения лица) | look, sign | belirti, ifade
+눈치 | n | чутьё, умение читать ситуацию | tact, sensing the mood | ortamı sezme
+채다 | v | (눈치채다 — заметить, догадаться) | (눈치채다 — to notice) | (눈치채다 — sezmek)
+조용히 | adv | тихо | quietly | sessizce
+태어나다 | v | родиться | to be born | doğmak
+떠나다 | v | уезжать, покидать | to leave | ayrılmak
+지 | n | (-ㄴ지 — ли, ... ли) | (-ㄴ지 — whether) | (-ㄴ지 — -ip -mediği)
+영영 | adv | навсегда, никогда | forever | sonsuza dek
+원하다 | v | желать, хотеть | to want | istemek
+가르다 | v | делить, разделять | to divide | ayırmak
+사방 | n | со всех сторон | all around | her yan
+빛깔 | n | цвет, оттенок | colour, hue | renk tonu
+물결 | n | волна | wave | dalga
+우산 | n | зонт | umbrella | şemsiye
+가져가다 | v | брать с собой | to take along | götürmek
+아니요 | interj | нет | no | hayır
+아프다 | adj | больной, болеть | to be sick, to hurt | hasta olmak, ağrımak
+침대 | n | кровать | bed | yatak
+수프 | n | суп | soup | çorba
+내일 | n | завтра | tomorrow | yarın
+하늘 | n | небо | sky | gökyüzü
+흐리다 | adj | пасмурный | cloudy | bulutlu
+놀다 | v | играть, развлекаться | to play | oynamak
+열 | n | жар, температура | fever | ateş
+기침 | n | кашель | cough | öksürük
+이틀 | n | два дня | two days | iki gün
+동안 | n | в течение, пока | during, for | boyunca
+눕다 | v | лежать, ложиться | to lie down | uzanmak
+만들다 | v | делать, готовить | to make | yapmak
+잘 | adv | хорошо | well | iyi
+온통 | adv | сплошь, целиком | all over | her yer
+회색 | n | серый цвет | grey | gri
+곧 | adv | скоро, сейчас | soon | yakında
+축구 | n | футбол | football | futbol
+어깨 | n | плечо | shoulder | omuz
+으쓱 | adv | (пожать плечами) | (shrugging) | (omuz silkme)
+날씨 | n | погода | weather | hava
+시간 | n | время, час | time, hour | zaman, saat
+검다 | adj | чёрный | black | siyah
+구름 | n | облако | cloud | bulut
+덮다 | v | покрывать | to cover | örtmek
+굵다 | adj | толстый, крупный | thick | kalın, iri
+틀리다 | v | ошибаться, быть неправильным | to be wrong | yanlış olmak
+싫다 | adj | нелюбимый, не хотеть | to dislike | hoşlanmamak
+계속 | adv | продолжая, всё время | continuously | sürekli
+끓이다 | v | варить, кипятить | to boil, to cook | kaynatmak, pişirmek
+없이 | adv | без | without | -sız
+계시다 | v | быть, находиться (уважит.) | to be (honorific) | bulunmak (saygılı)
+쓰다듬다 | v | гладить | to stroke | okşamak
+그때 | n | в то время | at that time | o zaman
+언제나 | adv | всегда | always | her zaman
+위협 | n | угроза | threat | tehdit
+잿빛 | n | пепельный цвет | ash grey | kül rengi
+창밖 | n | за окном | outside the window | pencere dışı
+내다보다 | v | выглядывать | to look out | dışarı bakmak
+당부 | n | наказ, просьба (당부하다 — наказывать) | request (당부하다 — to urge) | rica (당부하다 — tembihlemek)
+때문 | n | причина (때문에 — из-за) | reason (때문에 — because of) | neden (때문에 — yüzünden)
+먹구름 | n | тёмные тучи | dark clouds | kara bulut
+뒤덮다 | v | покрывать целиком | to cover entirely | tamamen kaplamak
+억수 | n | ливень (억수같이 — как из ведра) | downpour (억수같이 — in torrents) | sağanak (억수같이 — bardaktan boşanırcasına)
+속옷 | n | нижнее бельё | underwear | iç çamaşırı
+공 | n | мяч | ball | top
+차다 | v | пинать, ударять ногой | to kick | tekmelemek
+만나다 | v | встречаться | to meet | buluşmak
+한마디 | n | одно слово | a word | tek söz
+지키다 | v | охранять, соблюдать | to protect, to keep | korumak
+속삭이다 | v | шептать | to whisper | fısıldamak
+우리 | pron | мы, наш | we, our | biz
+사랑 | n | любовь (사랑하다 — любить) | love (사랑하다 — to love) | aşk (사랑하다 — sevmek)
+사람 | n | человек | person | insan
+때로 | adv | иногда | sometimes | bazen
+멀리 | adv | далеко | far | uzakta
+그거 | pron | это (разг.) | that (colloquial) | şu, o (konuşma dili)
+마디 | n | слово (счётное), сустав | word (counter), joint | söz (sayaç), boğum
+챙기다 | v | собирать, брать с собой | to pack, to take care of | toplamak
+심상하다 | adj | обычный (심상치 않다 — необычный, тревожный) | ordinary (심상치 않다 — ominous) | sıradan (심상치 않다 — olağandışı)
+흘끗 | adv | мельком | at a glance | göz ucuyla
+이르다 | v | говорить, наставлять; прибывать | to tell; to arrive | söylemek; varmak
+시합 | n | матч, соревнование | match | maç
+대꾸 | n | ответ, возражение (대꾸하다 — отвечать) | retort (대꾸하다 — to answer back) | karşılık (대꾸하다 — cevap vermek)
+그대로 | adv | как есть, так же | as it is | olduğu gibi
+달리다 | v | бежать | to run | koşmak
+무겁다 | adj | тяжёлый | heavy | ağır
+당장 | adv | немедленно | right away | hemen
+자존심 | n | самолюбие, гордость | pride | gurur
+경기 | n | матч, игра | match, game | maç, oyun
+뼛속 | n | глубь костей (뼛속까지 — до костей) | marrow (뼛속까지 — to the bone) | kemik iliği (뼛속까지 — iliklerine kadar)
+쓰러지다 | v | упасть, свалиться | to collapse | yığılmak
+외출 | n | выход из дома | going out | dışarı çıkma
+물론 | adv | конечно | of course | elbette
+따끈하다 | adj | тёплый, горячий | warm, hot | sıcacık
+죽 | n | каша | porridge | lapa
+쑤다 | v | варить (кашу) | to cook (porridge) | pişirmek (lapa)
+머리맡 | n | изголовье | bedside | yatak başı
+옳다 | adj | правильный, верный | right | doğru
+귀담다 | v | (귀담아듣다 — внимательно слушать) | (귀담아듣다 — to listen carefully) | (귀담아듣다 — kulak vermek)
+머리카락 | n | волосы | hair | saç
+쓸다 | v | подметать, гладить | to sweep, to stroke | süpürmek, okşamak
+충고 | n | совет, предостережение | advice | öğüt
+받아들이다 | v | принимать, соглашаться | to accept | kabul etmek
+약하다 | adj | слабый | weak | zayıf
+값비싸다 | adj | дорогой | expensive | pahalı
+교훈 | n | урок, мораль | lesson, moral | ders
+치르다 | v | платить, выдерживать (цену, экзамен) | to pay, to go through | ödemek, geçirmek
+넌지시 | adv | намёком, тихонько | tactfully, hintingly | ima ederek
+다리 | n | мост; нога | bridge; leg | köprü; bacak
+부서지다 | v | ломаться, разбиваться | to break | kırılmak
+건너 | n | напротив, на той стороне | across, opposite | karşı
+가져오다 | v | приносить | to bring | getirmek
+돕다 | v | помогать | to help | yardım etmek
+건너다 | v | переходить, пересекать | to cross | geçmek
+건너편 | n | противоположная сторона | the other side | karşı taraf
+과일 | n | фрукты | fruit | meyve
+열리다 | v | открываться; (о плодах) расти, висеть | to open; to bear fruit | açılmak; meyve vermek
+모두 | n | все, всё | everyone, all | herkes, hepsi
+혼자 | n | один, в одиночку | alone | tek başına
+세다 | v | быть сильным; считать | to be strong; to count | güçlü olmak; saymak
+옮기다 | v | переносить, перемещать | to move, to carry | taşımak
+날다 | v | летать | to fly | uçmak
+알리다 | v | сообщать, давать знать | to inform | bildirmek
+완성 | n | завершение (완성되다 — быть завершённым) | completion (완성되다 — to be completed) | tamamlama (완성되다 — tamamlanmak)
+세 | det | три (перед существительным) | three (before a noun) | üç
+덧붙이다 | v | добавлять | to add | eklemek
+날아가다 | v | улететь, лететь | to fly away | uçup gitmek
+영리하다 | adj | умный, смышлёный | clever | akıllı
+그럼 | conj | тогда, в таком случае | then, in that case | o zaman
+매듭 | n | узел | knot | düğüm
+어떻다 | adj | какой (как) | how, what like | nasıl
+묶다 | v | завязывать, связывать | to tie | bağlamak
+걸다 | v | вешать, натягивать | to hang | asmak
+튼튼하다 | adj | крепкий, прочный | sturdy | sağlam
+절대 | adv | никогда, абсолютно | absolutely | kesinlikle
+주렁주렁 | adv | (о плодах) гроздьями | (fruit) in clusters | salkım salkım
+커다랗다 | adj | огромный | huge | kocaman
+폭풍우 | n | буря, шторм | storm | fırtına
+무너지다 | v | рушиться | to collapse | çökmek
+셋 | num | три | three | üç
+중 | n | среди, из | among | arasında
+주장 | n | утверждение (주장하다 — утверждать) | claim (주장하다 — to insist) | iddia (iddia etmek)
+나르다 | v | носить, переносить | to carry | taşımak
+보태다 | v | добавлять, прибавлять | to add | eklemek
+부리 | n | клюв | beak | gaga
+가장 | adv | самый | most | en
+가르치다 | v | учить, обучать | to teach | öğretmek
+끌다 | v | тащить, тянуть | to drag, to pull | çekmek, sürüklemek
+엮다 | v | плести, связывать | to weave, to bind | örmek
+마지막 | n | последний, конец | the last | son
+단단히 | adv | крепко, надёжно | tightly | sıkıca
+성공 | n | успех (성공하다 — добиться успеха) | success (성공하다 — to succeed) | başarı (성공하다 — başarmak)
+축하 | n | поздравление, праздновать | celebration | kutlama
+따로따로 | adv | по отдельности | separately | ayrı ayrı
+실패 | n | неудача | failure | başarısızlık
+합치다 | v | объединять | to combine | birleştirmek
+가능 | n | возможность (가능하다 — возможный) | possibility (가능하다 — possible) | olasılık (가능하다 — mümkün)
+해내다 | v | справиться, довести до конца | to accomplish | başarmak
+사이 | n | промежуток, отношение, между | gap, relation, between | ara, ilişki
+매달리다 | v | висеть, цепляться | to hang, to cling | asılmak
+거대 | n | огромный (거대하다 — огромный) | huge (거대하다 — huge) | dev (거대하다 — kocaman)
+마음먹다 | v | решить, твёрдо задумать | to make up one's mind | karar vermek
+발 | n | нога, ступня | foot | ayak
+묻히다 | v | пачкаться, быть погребённым | to get stained, to be buried | bulaşmak, gömülmek
+저마다 | adv | каждый, все по-своему | each, everyone | herkes, her biri
+우기다 | v | настаивать, упорствовать | to insist | ısrar etmek
+거들다 | v | помогать, поддержать (слова) | to lend a hand, to chip in | yardım etmek, destek vermek
+넘어가다 | v | переходить, перебираться | to go over | geçmek, aşmak
+꾀 | n | хитрость | cunning | kurnazlık
+마무리 | n | завершение | finishing | bitirme
+풀리다 | v | развязываться, ослабевать | to come undone | çözülmek
+땅거미 | n | сумерки | dusk | alacakaranlık
+걸치다 | v | перекидывать, набрасывать | to span, to put on | germek, asmak
+장인 | n | мастер, ремесленник | master craftsman | usta
+못지않다 | adj | не уступающий | no less than | aşağı kalmayan
+인내심 | n | терпение | patience | sabır
+조이다 | v | затягивать, сжимать | to tighten | sıkmak
+다시 | adv | снова, опять | again | tekrar
+가로지르다 | v | пересекать | to cross | kat etmek
+벗다 | v | снимать (одежду, обувь) | to take off | çıkarmak
+자축 | n | самопоздравление | self-congratulation | kendini kutlama
+각자 | n | каждый, по отдельности | each person | herkes
+서로 | adv | друг друга | each other | birbirini
+재주 | n | талант, умение | talent, skill | yetenek, hüner
+사실 | n | факт, на самом деле | fact | gerçek
+비로소 | adv | только тогда, наконец | only then | ancak o zaman

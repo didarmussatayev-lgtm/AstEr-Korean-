@@ -108,6 +108,21 @@ export interface LessonResume {
   ex: number;
 }
 
+export type StoryLang = 'fr' | 'ko';
+/** one word of the personal dictionary: t = time of the last change, del = removed (kept so that the removal also reaches other devices) */
+export interface DictEntry {
+  t: number;
+  del?: 1;
+}
+/** reading progress of one language of the stories section */
+export interface StoryState {
+  dict: Record<string, DictEntry>;
+  /** story id -> day it became available */
+  unlocked: Record<string, string>;
+  read: number[];
+  level: string;
+}
+
 export interface Progress {
   xp: number;
   streak: number;
@@ -120,6 +135,8 @@ export interface Progress {
   resume: Record<string, LessonResume>;
   /** levels opened by an admin regardless of exams */
   granted: number[];
+  /** stories: a dictionary and reading progress per language */
+  stories?: Partial<Record<StoryLang, StoryState>>;
   updatedAt: number;
 }
 

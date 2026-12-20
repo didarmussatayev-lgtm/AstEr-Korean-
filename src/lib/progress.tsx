@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Card, ExamResult, LessonResume, Progress } from './types';
+import type { Card, ExamResult, LessonResume, Progress, StoryLang, StoryState } from './types';
 import { newCard, today, addDays, isDue } from './srs';
 import { backend } from './backend';
 import { mergeProgress } from './merge';
@@ -28,6 +28,7 @@ const empty = (): Progress => ({
   exams: {},
   resume: {},
   granted: [],
+  stories: {},
   updatedAt: 0,
 });
 
@@ -51,6 +52,11 @@ interface Ctx {
   learnLetters: (chars: string[]) => void;
   recordExam: (id: string, score: number, passed: boolean) => void;
   saveResume: (id: string, r: LessonResume | null) => void;
+  /** stories: the personal dictionary, the daily unlocking, reading marks and the chosen level of one language */
+  storyWord: (lang: StoryLang, lemma: string, add: boolean) => void;
+  storyUnlock: (lang: StoryLang, id: number) => void;
+  storyRead: (lang: StoryLang, id: number) => void;
+  storyLevel: (lang: StoryLang, level: string) => void;
   syncing: boolean;
   /** the first check of the saved session has finished */
   authReady: boolean;
@@ -242,6 +248,35 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [update],
   );
 
+  const withStory = (s: Progress, lang: StoryLang, fn: (st: StoryState) => StoryState): Progress => {
+    const cur: StoryState = s.stories?.[lang] ?? { dict: {}, unlocked: {}, read: [], level: 'A1' };
+    return { ...s, stories: { ...(s.stories ?? {}), [lang]: fn(cur) } };
+  };
+
+  const storyWord = useCallback(
+    (lang: StoryLang, lemma: string, add: boolean) =>
+      update((s) => withStory(s, lang, (st) => ({ ...st, dict: { ...st.dict, [lemma]: add ? { t: Date.now() } : { t: Date.now(), del: 1 } } }))),
+    [update],
+  );
+  const storyUnlock = useCallback(
+    (lang: StoryLang, id: number) =>
+      update((s) => withStory(s, lang, (st) => (st.unlocked[String(id)] ? st : { ...st, unlocked: { ...st.unlocked, [String(id)]: today() } }))),
+    [update],
+  );
+  const storyRead = useCallback(
+    (lang: StoryLang, id: number) =>
+      update((s) => {
+        const st = s.stories?.[lang];
+        if (st?.read.includes(id)) return s;
+        return { ...touchStreak(withStory(s, lang, (c) => ({ ...c, read: [...c.read, id] }))), xp: s.xp + 10 };
+      }),
+    [update],
+  );
+  const storyLevel = useCallback(
+    (lang: StoryLang, level: string) => update((s) => withStory(s, lang, (st) => (st.level === level ? st : { ...st, level }))),
+    [update],
+  );
+
   const signOut = useCallback(async () => {
     if (!backend) return;
     explicitOut.current = true;
@@ -259,6 +294,6 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const dueCount = useMemo(() => Object.values(p.cards).filter((c) => isDue(c)).length, [p.cards]);
 
-  const value: Ctx = { p, user, dueCount, gain, addCards, setCard, completeLesson, learnLetters, recordExam, saveResume, syncing, authReady, sessionExpired, signOut };
+  const value: Ctx = { p, user, dueCount, gain, addCards, setCard, completeLesson, learnLetters, recordExam, saveResume, storyWord, storyUnlock, storyRead, storyLevel, syncing, authReady, sessionExpired, signOut };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

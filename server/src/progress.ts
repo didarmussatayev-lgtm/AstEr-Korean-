@@ -8,6 +8,7 @@ export interface ProgressData {
   cards?: Record<string, { due?: string }>;
   exams?: Record<string, { best?: number; passed?: boolean; at?: string }>;
   granted?: number[];
+  stories?: Record<string, { dict?: Record<string, { t?: number; del?: number }>; unlocked?: Record<string, string>; read?: number[]; level?: string }>;
   updatedAt?: number;
 }
 
@@ -25,6 +26,7 @@ export function cleanProgress(body: unknown): ProgressData | null {
   if (p.letters !== undefined && !(Array.isArray(p.letters) && p.letters.every((x) => typeof x === 'string'))) return null;
   if (p.cards !== undefined && !isObj(p.cards)) return null;
   if (p.exams !== undefined && !isObj(p.exams)) return null;
+  if (p.stories !== undefined && !isObj(p.stories)) return null;
   return p;
 }
 
@@ -43,6 +45,24 @@ export function summarize(d: ProgressData | null, today = new Date().toISOString
 }
 
 const union = (a: string[] = [], b: string[] = []) => Array.from(new Set([...a, ...b]));
+
+type StoriesData = NonNullable<ProgressData['stories']>;
+
+/** dictionary words: the newest change wins; unlocked / read stories are united; the level comes from the newer copy */
+function mergeStories(old: ProgressData['stories'], next: ProgressData['stories'], preferNext: boolean): StoriesData {
+  const out: StoriesData = {};
+  for (const lang of new Set([...Object.keys(old ?? {}), ...Object.keys(next ?? {})])) {
+    const a = old?.[lang];
+    const b = next?.[lang];
+    const dict = { ...(a?.dict ?? {}) };
+    for (const [w, e] of Object.entries(b?.dict ?? {})) if (!dict[w] || (e.t ?? 0) > (dict[w].t ?? 0)) dict[w] = e;
+    const unlocked = { ...(a?.unlocked ?? {}) };
+    for (const [id, d] of Object.entries(b?.unlocked ?? {})) if (!unlocked[id] || d < unlocked[id]) unlocked[id] = d;
+    const read = Array.from(new Set([...(a?.read ?? []), ...(b?.read ?? [])]));
+    out[lang] = { dict, unlocked, read, level: (preferNext ? b ?? a : a ?? b)?.level ?? 'A1' };
+  }
+  return out;
+}
 
 /**
  * What is stored is never replaced by something smaller: a stale browser (an old tab, a device that was offline, a copy
@@ -75,6 +95,7 @@ export function mergeStored(old: ProgressData | null, next: ProgressData): Progr
     exams,
     cards: cards as ProgressData['cards'],
     ...({ resume } as object),
+    ...(old.stories || next.stories ? { stories: mergeStories(old.stories, next.stories, newer === next) } : {}),
     updatedAt: Math.max(old.updatedAt ?? 0, next.updatedAt ?? 0),
   };
 }

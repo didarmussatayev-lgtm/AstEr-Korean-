@@ -1,0 +1,14 @@
+# id | fr title | ko title | ru title | en title | tr title
+1 | Le chat et le lait | 고양이와 우유 | Кошка и молоко | The cat and the milk | Kedi ve süt
+2 | Le pain de Léo | 민수의 빵 | Хлеб Лео | Leo's bread | Leo'nun ekmeği
+3 | L'oiseau sous la pluie | 빗속의 새 | Птица под дождём | The bird in the rain | Yağmurdaki kuş
+4 | Le petit poisson | 작은 물고기 | Маленькая рыбка | The little fish | Küçük balık
+5 | Léo n'écoute pas | 듣지 않는 민수 | Лео не слушает | Leo does not listen | Leo dinlemiyor
+6 | Les trois amis et le pont | 세 친구와 다리 | Три друга и мост | The three friends and the bridge | Üç arkadaş ve köprü
+# id | moral ru | moral en | moral tr
+M1 | Говорить правду — всегда правильно, даже когда ты сделал ошибку. | Telling the truth is always right, even when you have made a mistake. | Hata yapmış olsan bile doğruyu söylemek her zaman doğrudur.
+M2 | Тот, кто делится, находит друга. | Whoever shares finds a friend. | Paylaşan kişi bir arkadaş bulur.
+M3 | Маленькая доброта всегда возвращается. | A small act of kindness always comes back. | Küçük bir iyilik her zaman geri döner.
+M4 | Страх часто больше самой опасности — попробуй, и мир откроется. | Fear is often bigger than the danger itself — try, and the world opens up. | Korku çoğu zaman tehlikenin kendisinden büyüktür; dene, dünya sana açılır.
+M5 | Прислушивайся к тем, кто тебя любит: их совет бережёт от дорогих уроков. | Listen to those who love you: their advice saves you from costly lessons. | Seni sevenleri dinle: onların tavsiyesi seni pahalı derslerden korur.
+M6 | Вместе мы можем больше, чем поодиночке. | Together we can do more than alone. | Birlikte, tek başımıza yapabileceğimizden fazlasını yapabiliriz.
