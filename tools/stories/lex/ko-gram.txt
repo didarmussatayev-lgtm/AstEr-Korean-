@@ -1,0 +1,129 @@
+# form/TAG | ru | en | tr
+는/JX | частица темы: «что касается…» | topic particle: “as for…” | konu eki: “...e gelince”
+은/ETM | окончание определения: «какой?» (прил. или прош. время глагола) | modifier ending (adjective or past tense of a verb) | sıfat-fiil eki (sıfat veya geçmiş zaman)
+예요/EF | вежливое «есть, является» (после гласной) | polite “is/am/are” (after a vowel) | saygılı “-dir/-im” (ünlüden sonra)
+가/JKS | частица подлежащего | subject particle | özne eki
+어요/EF | вежливое окончание предложения (-아요/-어요) | polite sentence ending (-아요/-어요) | saygılı cümle sonu (-아요/-어요)
+에/JKB | частица места/времени: в, на, к | particle of place/time: at, in, to | yer/zaman eki: -de, -e
+를/JKO | частица прямого дополнения | object particle | belirtme eki
+고/EC | и, потом (соединяет глаголы) | and, then (connects verbs) | ve, sonra (fiilleri bağlar)
+을/JKO | частица прямого дополнения (после согласной) | object particle (after a consonant) | belirtme eki (ünsüzden sonra)
+에게/JKB | частица адресата: кому | particle for the recipient: to someone | alıcı eki: -e (kişi)
+의/JKG | частица принадлежности: «чей» | possessive particle: “of” | tamlayan eki: “-in”
+었/EP | показатель прошедшего времени (-았/었-) | past tense marker (-았/었-) | geçmiş zaman eki (-았/었-)
+ㄴ/ETM | окончание определения для прил. и прош. времени | modifier ending for adjectives and the past | sıfat/geçmiş zaman sıfat-fiil eki
+이/JKS | частица подлежащего (после согласной) | subject particle (after a consonant) | özne eki (ünsüzden sonra)
+이/JKC | частица дополнения при «되다/아니다» | complement particle (with 되다/아니다) | tümleç eki (되다/아니다 ile)
+만/JX | только | only | sadece
+어도/EC | даже если; «можно» (-아도/어도 되다) | even if; “may” (-아도/어도 되다) | -se bile; “-ebilir”
+을/ETM | окончание определения для будущего времени (-ㄹ/을) | modifier ending for the future (-ㄹ/을) | gelecek zaman sıfat-fiil eki (-ㄹ/을)
+어/EC | связующее окончание (-아/어) | connective ending (-아/어) | bağlama eki (-아/어)
+지만/EC | но, хотя | but, although | ama, -se de
+어요/EC | вежливое окончание (-아요/어요) | polite ending (-아요/어요) | saygılı ek (-아요/어요)
+으면서/EC | в то же время, пока | while | -erek, -ken
+시/EP | уважительный суффикс: «действует почтенный человек» (-시-) | honorific suffix (-시-) | saygı eki (-시-)
+는데/EC | и вот; но (вводит фон или контраст) | and; but (gives background or contrast) | -ken, ama (arka plan veya karşıtlık)
+은/JX | частица темы (после согласной) | topic particle (after a consonant) | konu eki (ünsüzden sonra)
+더니/EC | (я видел) и потом... (итог наблюдения) | (observed) and then… | (gözlemlediğim) ve sonra…
+니까/EC | потому что, так как (причина) | because, since (reason) | çünkü (neden)
+면/EC | если, когда | if, when | eğer, -dığında
+어/EF | разговорное окончание (-아/어, неформально) | informal sentence ending (-아/어) | gayriresmî cümle sonu (-아/어)
+어서/EC | потому что, поэтому (-아서/어서) | because, so (-아서/어서) | -ip, -diği için (-아서/어서)
+려고/EC | чтобы, собираясь (-(으)려고) | in order to, intending to (-(으)려고) | -mek için, -meye niyetli
+다/EC | окончание словарной формы / связующее | dictionary-form / connective ending | sözlük biçimi / bağlama eki
+니/EC | связующее: «сделал, и…» (-니) | connective: “I did and…” (-니) | bağlama: “yapınca…” (-니)
+로/JKB | частица средства/направления: чем, на, в сторону | particle of means/direction: by, with, toward | araç/yön eki: ile, -e doğru
+으시/EP | уважительный суффикс (-으시-) | honorific suffix (-으시-) | saygı eki (-으시-)
+도/JX | тоже, даже | also, even | de, da, bile
+기/ETN | превращает глагол в существительное (-기) | turns a verb into a noun (-기) | fiili isme çevirir (-기)
+예요/EC | вежливое «есть, является» (в середине) | polite “is” (inside a sentence) | saygılı “-dir” (cümle içinde)
+지/EC | -지 않다: отрицание; -지 마세요: «не делай» | -지 않다: negation; -지 마세요: “don't” | -지 않다: olumsuzluk; -지 마세요: “yapma”
+면서/EC | в то же время (-면서) | while (-면서) | -erek, -ken
+게/EC | наречное окончание: «так, чтобы», «-но» (-게) | adverbial ending: “in a … way” (-게) | zarf eki: “-ce” (-게)
+으니까/EC | потому что (причина, после согласной) | because (after a consonant) | çünkü (ünsüzden sonra)
+란다/EF | рассказывающее окончание (-ㄴ/는단다, -란다) | explaining ending (-란다) | açıklayıcı cümle sonu (-란다)
+다/EF | нейтральное письменное окончание: «-ет, -л» | plain written ending | yazı dili düz bitiş
+던/ETM | окончание: «что раньше было…» (-던) | modifier: “that used to be…” (-던) | sıfat-fiil: “eskiden olan” (-던)
+다가/EC | делал и вдруг... (-다가) | was doing and then… (-다가) | -ken, ...ip (-다가)
+에서/JKB | частица места действия: в, из | particle: at (place of action), from | yer eki: -de, -den
+ㄴ/JX | сокращённая частица темы (-는) | contracted topic particle (-는) | konu ekinin kısalmış biçimi (-는)
+가/JKC | частица дополнения (после гласной) | complement particle (after a vowel) | tümleç eki (ünlüden sonra)
+으로/JKB | частица средства/направления | particle of means/direction | araç/yön eki
+적/XSN | суффикс «-ный, -ический» (-적) | suffix “-ic, -al” (-적) | “-sel” eki (-적)
+ㄹ/ETM | окончание определения для будущего (-ㄹ/-을) | modifier for the future (-ㄹ/-을) | gelecek zaman sıfat-fiil eki
+는/ETM | окончание определения для настоящего времени глагола | modifier ending for the present tense of verbs | fiilin şimdiki zaman sıfat-fiil eki
+다고/EC | цитирование: «(говорят/думаю), что…» (-다고) | quoting: “(say/think) that…” (-다고) | aktarma: “…diye” (-다고)
+ㄴ다/EF | простое повествовательное окончание (письменное) | plain declarative ending (written) | düz bildirme bitişi (yazı dili)
+다는/ETM | определение-цитата: «о том, что…» (-다는) | quoting modifier: “that…” (-다는) | aktarma sıfat-fiili “...diye” (-다는)
+야/EF | разговорное окончание (после гласной): «это...» | informal ending: “it's…” | gayriresmî bitiş: “...dır”
+거든/EF | объяснение: «потому что…, ведь…» (-거든) | explanation: “because…, you see” (-거든) | açıklama: “çünkü…” (-거든)
+니까/EF | -니까 (в конце) «потому что» | -니까 at the end: “because…” | -니까 (sonda): “çünkü…”
+ㄴ지/EC | «ли», «ли…» (косвенный вопрос) | “whether…” (indirect question) | “-ip -mediği” (dolaylı soru)
+질/XSN | суффикс действия (-질) | suffix of action (-질) | eylem eki (-질)
+서/JKB | сокращённая частица места: от «에서» | contracted 에서 | 에서'nin kısalması
+이야/JX | как раз, уж (усиление) (-이야) | emphatic “indeed” (-이야) | vurgu: “...ise” (-이야)
+라고/EC | цитирование имени/слова: «называется…» | quoting a noun: “…they say” | isim aktarma “...diye”
+이야말로/JX | именно, как раз (усиление) | “precisely”, “truly” | tam da, işte
+지/EF | разговорное «ведь, не правда ли?» (-지) | “isn't it?”, “you know” (-지) | “...değil mi?” (-지)
+보다/JKB | чем (сравнение) | than (comparison) | -den daha (karşılaştırma)
+구나/EF | восклицание: «вот оно что!» (-구나) | exclamation of realisation (-구나) | ünlem: “demek ki!” (-구나)
+부터/JX | с, начиная с | from, starting from | -den itibaren
+나/JX | или; «хоть, даже» (-나) | or; “even” | veya; bile
+으니까요/EF | -으니까요: «ведь…» | “because…, you know” | “çünkü…” (-으니까요)
+자/EC | как только (-자) | as soon as (-자) | -ince, -er etmez (-자)
+겠/EP | будущее / намерение / предположение (-겠-) | future / intention / supposition (-겠-) | gelecek / niyet / tahmin (-겠-)
+ㄴ다고/EC | цитирование: «говорят, что…» | quoting: “saying that…” | aktarma: “...diye”
+며/EC | и (в письменной речи), одновременно (-며) | and (written), at the same time (-며) | ve (yazı dili), aynı anda (-며)
+뿐/JX | только, лишь | only | sadece
+ㄴ다/EC | цитата: «говоря, что…» (письм.) | quoting form (written) | aktarma biçimi (yazı dili)
+ㄴ가/EC | «или?» (косвенный вопрос; в 무언가 — «что-то») | indirect question; in 무언가 “something” | dolaylı soru; 무언가 “bir şey”
+라도/EC | хотя бы, даже (-라도) | even if, at least (-라도) | -se bile, hiç olmazsa
+듯/EC | как будто, словно (-듯) | as if (-듯) | sanki (-듯)
+과/JC | и (между существительными, после согласной) | and (between nouns, after a consonant) | ve (isimler arasında, ünsüzden sonra)
+어야/EC | только если...; «нужно»: -아야/어야 하다 | only if…; “must” (-아야/어야 하다) | ancak ... ise; “-meli”
+도록/EC | чтобы, пока не (-도록) | so that, until (-도록) | -ecek şekilde, -e kadar
+러/EC | чтобы (после движения): «идти делать» | in order to (after verbs of motion) | -mek için (hareket fiilinden sonra)
+까지/JX | до, даже | until, even | -e kadar, bile
+려는/ETM | «собирающийся, который хочет сделать» (-려는) | “who intends to…” (-려는) | “-mek isteyen” (-려는)
+처럼/JKB | как, подобно | like, as | gibi
+조차/JX | даже (отрицательный оттенок) | even (negative nuance) | bile (olumsuz anlam)
+자/XSN | человек, «-тель, -ец» (조난자 — потерпевший) | person (suffix, as in 조난자) | kişi eki (조난자)
+으라고/EC | цитирование приказа: «сказал сделать…» | quoting a command: “told to…” | emir aktarma: “...diye”
+라도/JX | хотя бы, даже | even, at least | bile, hiç olmazsa
+듯이/EF | как будто, словно | as if | sanki
+와/JC | и (между существительными, после гласной) | and (between nouns, after a vowel) | ve (isimler arasında, ünlüden sonra)
+마다/JX | каждый (날마다 — каждый день) | every | her
+ㄹ게/EF | обещание: «я сделаю» (-ㄹ게요) | promise: “I will” (-ㄹ게요) | söz: “yapacağım” (-ㄹ게요)
+는지/EC | ли (косвенный вопрос) | whether (indirect question) | -ip -mediği
+느냐고/EC | цитирование вопроса: «спросил, делает ли…» | quoting a question: “asked if…” | soru aktarma: “...diye sordu”
+단다/EF | рассказывающее окончание (-ㄴ/는단다) | explaining ending | açıklayıcı cümle sonu
+으면/EC | если, когда (после согласной) | if, when (after a consonant) | eğer, -dığında (ünsüzden sonra)
+들/XSN | показатель множественного числа | plural marker | çoğul eki
+과/JKB | с (кем) | with | ile
+롭/XSA | суффикс прилагательного «-ный» (평화롭다 — мирный) | adjective suffix “-ful” | sıfat yapım eki (평화롭다)
+곤/EC | время от времени, обычно (-곤 하다) | habitually (-곤 하다) | alışkanlıkla (-곤 하다)
+스럽/XSA | суффикс прилагательного «-ный» (걱정스럽다) | adjective suffix | sıfat yapım eki (걱정스럽다)
+냐고/EC | цитирование вопроса: «спросил…» | quoting a question: “asked…” | soru aktarma
+ㄴ다면/EC | если (предположение) | if (supposition) | eğer ... ise
+는다면/EC | если (предположение, после согласной) | if (supposition, after a consonant) | eğer ... ise
+야/JKV | частица обращения (민수야 — Минсу!) | vocative particle (민수야 — Minsu!) | seslenme eki
+렴/EF | мягкое повеление: «сделай-ка…» | gentle command | yumuşak emir
+거라/EF | повеление, пожелание: «…делай» (-거라) | command (old style) | emir (eski biçim)
+은데요/EF | «…ведь…» (мягкое возражение, -은데요) | softened statement (-은데요) | yumuşak bildirme (-은데요)
+쯤/XSN | примерно, около | about, approximately | yaklaşık
+같이/JKB | как, подобно (억수같이 — как из ведра) | like, as | gibi
+이나/JX | или; целых (о количестве) | or; as many as | veya; tam
+ㄹ/JKO | сокращённая частица объекта (-를) | contracted object particle (-를) | belirtme ekinin kısalmış biçimi
+라/EC | потому что (после существительного) | because (after a noun) | çünkü
+요/EF | вежливая частица в конце | polite particle at the end | saygı eki (sonda)
+야/JX | только (после чего-то) (-야) | only (after) | ancak (-야)
+고/XPN | префикс «высокий» (고열 — высокая температура) | prefix “high” | “yüksek” ön eki
+ㄴ단다/EF | рассказывающее окончание | explaining ending | açıklayıcı cümle sonu
+되/XSA | суффикс прилагательного: «став…» (오래되다 — давний) | adjective suffix (오래되다 — old) | sıfat yapım eki
+서/JKS | честь подлежащего: «сам» (혼자서 — в одиночку) | “by oneself” (혼자서) | “kendi başına” (혼자서)
+을지/EC | ли (будущее; косвенный вопрос) | whether (future, indirect) | ...ıp ...mayacağı
+되/XSV | суффикс «быть сделанным» (완성되다 — быть завершённым) | passive suffix (완성되다 — to be completed) | edilgen ek (완성되다)
+거든요/EF | «ведь…, потому что…» (-거든요) | “because…, you see” (-거든요) | “çünkü…” (-거든요)
+다면/EC | если (-다면) | if (-다면) | eğer ... ise
+불/XPN | префикс отрицания «не-» (불가능 — невозможно) | negative prefix (불가능 — impossible) | olumsuzluk ön eki (불가능)
+려/EC | чтобы, собираясь (-려) | in order to, intending to | -mek için, -mek üzere

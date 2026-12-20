@@ -1,12 +1,14 @@
 const cached: Record<string, SpeechSynthesisVoice | null | undefined> = {};
 
-function voiceFor(lang: 'ko' | 'zh'): SpeechSynthesisVoice | null {
+function voiceFor(lang: 'ko' | 'zh' | 'fr'): SpeechSynthesisVoice | null {
   if (cached[lang]) return cached[lang]!;
   const voices = window.speechSynthesis?.getVoices() ?? [];
   const pick =
     lang === 'zh'
       ? voices.find((v) => /^zh[-_]cn/i.test(v.lang)) ?? voices.find((v) => v.lang.toLowerCase().startsWith('zh'))
-      : voices.find((v) => v.lang.toLowerCase().startsWith('ko'));
+      : lang === 'fr'
+        ? voices.find((v) => /^fr[-_]fr/i.test(v.lang)) ?? voices.find((v) => v.lang.toLowerCase().startsWith('fr'))
+        : voices.find((v) => v.lang.toLowerCase().startsWith('ko'));
   cached[lang] = pick ?? null;
   return cached[lang]!;
 }
@@ -23,6 +25,18 @@ export function speak(text: string, rate = 0.85) {
   u.lang = zh ? 'zh-CN' : 'ko-KR';
   u.rate = zh ? Math.min(rate, 0.8) : rate;
   const v = voiceFor(zh ? 'zh' : 'ko');
+  if (v) u.voice = v;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+/** reads a text of the stories section aloud in the given language (browser voice) */
+export function speakIn(text: string, lang: 'ko' | 'fr', rate = 0.85) {
+  if (!canSpeak()) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === 'fr' ? 'fr-FR' : 'ko-KR';
+  u.rate = rate;
+  const v = voiceFor(lang);
   if (v) u.voice = v;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
@@ -47,6 +61,7 @@ if (canSpeak()) {
   window.speechSynthesis.onvoiceschanged = () => {
     delete cached.ko;
     delete cached.zh;
+    delete cached.fr;
   };
 }
 

@@ -1,0 +1,609 @@
+# lemma | pos | ru | en | tr
+être | v | быть | to be | olmak
+un | det | один, какой-то (неопределённый артикль) | a, an, one | bir
+petit | adj | маленький | small, little | küçük
+chat | nm | кот, кошка | cat | kedi
+avoir | v | иметь | to have | sahip olmak
+faim | nf | голод (avoir faim — быть голодным) | hunger (avoir faim — to be hungry) | açlık (avoir faim — aç olmak)
+il | pron | он | he, it | o (erkek)
+y | pron | там, туда (il y a — есть, имеется) | there (il y a — there is) | orada (il y a — var)
+du | det | (некоторое количество) — «de + le» | some — «de + le» | bir miktar — «de + le»
+lait | nm | молоко | milk | süt
+sur | prep | на | on | üzerinde
+le | det | определённый артикль (le, la, l', les) | the | belirli tanımlık (le, la, l', les)
+table | nf | стол | table | masa
+pour | prep | для, чтобы | for, in order to | için
+mamie | nf | бабушка (разг.) | granny | büyükanne (konuşma dili)
+voir | v | видеть | to see | görmek
+elle | pron | она | she, her | o (kadın)
+vouloir | v | хотеть | to want | istemek
+boire | v | пить | to drink | içmek
+arriver | v | приходить, прибывать | to arrive | gelmek, varmak
+dire | v | говорить, сказать | to say, to tell | söylemek
+où | adv | где, куда | where | nerede
+triste | adj | грустный | sad | üzgün
+vérité | nf | правда | truth | gerçek, doğru
+ce | pron | это, этот (c'est — это есть) | this, that (c'est — it is) | bu (c'est — bu...dır)
+moi | pron | я, мне, меня (ударная форма) | me, I (stressed form) | ben (vurgulu biçim)
+sourire | v | улыбаться | to smile | gülümsemek
+donner | v | давать | to give | vermek
+peu | adv | мало (un peu de — немного) | little (un peu de — a little) | az (un peu de — biraz)
+de | prep | из, от, о; частица родительного (de, d') | of, from | -den, -in (de, d')
+à | prep | к, в, на, для | to, at | -e, -de
+matin | nm | утро | morning | sabah
+très | adv | очень | very | çok
+entrer | v | входить | to enter | girmek
+cuisine | nf | кухня | kitchen | mutfak
+dans | prep | в, внутри | in, inside | içinde
+grand | adj | большой, высокий | big, tall | büyük, uzun
+verre | nm | стакан | glass | bardak
+ne | adv | не (ne… pas — отрицание) | not (ne… pas — negation) | değil (ne… pas — olumsuzluk)
+pas | adv | не (ne… pas) | not (ne… pas) | değil (ne… pas)
+regarder | v | смотреть | to look at, to watch | bakmak
+longtemps | adv | долго | for a long time | uzun süre
+penser | v | думать | to think | düşünmek
+tout | adj | весь, всё, всякий | all, whole, every | bütün, her şey
+grave | adj | серьёзный (ce n'est pas grave — ничего страшного) | serious (ce n'est pas grave — it's no big deal) | ciddi (ce n'est pas grave — önemli değil)
+mais | conj | но | but | ama
+quand | conj | когда | when | -dığında, ne zaman
+vide | adj | пустой | empty | boş
+mon | det | мой | my | benim
+demander | v | спрашивать, просить | to ask | sormak, istemek
+peur | nf | страх (avoir peur — бояться) | fear (avoir peur — to be afraid) | korku (avoir peur — korkmak)
+pardon | nm | прости(те), извините | sorry, pardon | özür dilerim, pardon
+et | conj | и | and | ve
+son | det | его, её, свой | his, her, its | onun
+jour | nm | день | day | gün
+là | adv | там, тут | there, here | orada, burada
+oublier | v | забывать | to forget | unutmak
+chercher | v | искать | to look for | aramak
+maison | nf | дом | house | ev
+trouver | v | находить | to find | bulmak
+que | conj | что; чем; (также вопросительное «что») | that; than; what | ki, -dığı; neyi
+préparer | v | готовить, подготавливать | to prepare | hazırlamak
+même | adj | тот же; даже | same; even | aynı; bile
+je | pron | я | I | ben
+pouvoir | v | мочь, уметь | to be able to, can | -ebilmek
+pourtant | adv | однако, тем не менее | yet, however | yine de
+sentir | v | чувствовать; пахнуть | to feel; to smell | hissetmek; kokmak
+si | adv | так, настолько; если | so; if | o kadar; eğer
+bon | adj | хороший, вкусный | good | iyi, güzel
+hésiter | v | колебаться | to hesitate | tereddüt etmek
+puis | adv | потом, затем | then | sonra, ardından
+quelques | det | несколько | a few, some | birkaç
+gorgée | nf | глоток | sip, mouthful | yudum
+encore | adv | ещё, снова | again, still, more | yine, hâlâ
+quelques-uns | pron | некоторые, несколько (из них) | some, a few (of them) | bazıları, birkaçı
+jusque | prep | до | until, as far as | -e kadar
+dernier | adj | последний | last | son
+goutte | nf | капля | drop | damla
+revenir | v | возвращаться | to come back | geri dönmek
+voix | nf | голос | voice | ses
+doux | adj | мягкий, нежный | soft, gentle | yumuşak, nazik
+qui | pron | кто; который | who; which | kim; ki o
+se | pron | себя (возвратное местоимение) | oneself (reflexive pronoun) | kendini (dönüşlü zamir)
+cacher | v | прятать | to hide | saklamak
+sous | prep | под | under | altında
+canapé | nm | диван | sofa | kanepe
+préférer | v | предпочитать | to prefer | tercih etmek
+désolé | adj | сожалеющий, прости (je suis désolé) | sorry | üzgün, pişman
+fâché | adj | сердитый | angry | kızgın
+prendre | v | брать | to take | almak
+bras | nm | рука (от плеча до кисти), объятия | arm | kol
+toi | pron | ты, тебя (ударная форма; tu — ты) | you (stressed form; tu — you) | sen (vurgulu biçim; tu — sen)
+faire | v | делать | to do, to make | yapmak
+bêtise | nf | глупость, проказа | foolish act, mischief | aptallık, yaramazlık
+honnête | adj | честный | honest | dürüst
+plus | adv | больше, ещё; (le plus — самый) | more (le plus — the most) | daha fazla (le plus — en)
+important | adj | важный | important | önemli
+remplir | v | наполнять | to fill | doldurmak
+bol | nm | миска, чашка | bowl | kase
+affamé | adj | голодный, изголодавшийся | starving | aç, açlıktan ölen
+fouiller | v | рыться, обыскивать | to search, to rummage | karıştırmak, aramak
+découvrir | v | обнаруживать, открывать | to discover | keşfetmek
+venir | v | приходить | to come | gelmek
+devoir | v | быть должным, нужно | must, to have to | -meli, zorunda olmak
+toucher | v | трогать | to touch | dokunmak
+odeur | nf | запах | smell | koku
+tellement | adv | так сильно, настолько | so much | o kadar
+tentant | adj | соблазнительный | tempting | cazip
+finir | v | заканчивать (finir par — в конце концов) | to finish (finir par — to end up) | bitirmek (finir par — sonunda ...mek)
+par | prep | через, посредством, по | by, through | tarafından, ile
+grimper | v | залезать, карабкаться | to climb | tırmanmak
+chaise | nf | стул | chair | sandalye
+autre | adj | другой | other, another | başka, diğer
+avant | prep | перед, до | before | önce
+en | pron | оттуда; из этого; (предлог: в) | of it, from there; in | ondan, oradan; -de
+rendre | v | возвращать; делать (se rendre compte — осознавать) | to give back; to make (se rendre compte — to realise) | geri vermek; yapmak (se rendre compte — fark etmek)
+compte | nm | счёт (se rendre compte — осознавать) | account, count (se rendre compte — to realise) | hesap (se rendre compte — fark etmek)
+lorsque | conj | когда | when | -dığında
+arrêter | v | останавливать(ся) | to stop | durmak, durdurmak
+devant | prep | перед, впереди | in front of | önünde
+sans | prep | без | without | -siz
+élever | v | повышать, поднимать | to raise | yükseltmek
+espérer | v | надеяться | to hope | ummak
+personne | pron | никто (ne… personne); человек | nobody (ne… personne); person | hiç kimse; kişi
+cœur | nm | сердце | heart | kalp
+battre | v | биться, бить | to beat | atmak, vurmak
+fort | adv | сильно, громко | strongly, loudly | güçlü, yüksek sesle
+avancer | v | идти вперёд | to move forward | ilerlemek
+avouer | v | признаваться | to confess | itiraf etmek
+réfléchir | v | размышлять | to think, to reflect | düşünmek, tefekkür etmek
+vraiment | adv | действительно, по-настоящему | really | gerçekten
+instant | nm | мгновение | moment | an
+me | pron | мне, меня | me | bana, beni
+reconnaître | v | признавать; узнавать | to admit; to recognise | kabul etmek; tanımak
+erreur | nf | ошибка | mistake | hata
+demande | nf | просьба | request | istek
+courage | nm | мужество, смелость | courage | cesaret
+omettre | v | упускать, забывать сделать | to omit | atlamak, unutmak
+estomac | nm | желудок | stomach | mide
+creux | adj | пустой, впалый (avoir l'estomac creux — быть голодным) | hollow (avoir l'estomac creux — to be hungry) | boş (avoir l'estomac creux — aç olmak)
+mettre | v | класть, ставить; (se mettre à — начинать) | to put; (se mettre à — to start) | koymak; (se mettre à — başlamak)
+fond | nm | дно, глубина (de fond en comble — сверху донизу) | bottom, depth (de fond en comble — from top to bottom) | dip (de fond en comble — baştan aşağı)
+comble | nm | верх (de fond en comble — сверху донизу) | height (de fond en comble — from top to bottom) | zirve (de fond en comble — baştan aşağı)
+trôner | v | красоваться, возвышаться | to sit enthroned, to stand proudly | tahtta oturur gibi durmak
+servir | v | подавать, наливать | to serve | servis etmek, doldurmak
+accompagner | v | сопровождать, сочетаться | to accompany | eşlik etmek
+déjeuner | nm | завтрак, обед (petit déjeuner — завтрак) | breakfast, lunch (petit déjeuner — breakfast) | kahvaltı, öğle yemeği (petit déjeuner — kahvaltı)
+songer | v | думать, мечтать | to think, to dream | düşünmek, hayal etmek
+alléchant | adj | аппетитный, манящий | appetising, enticing | iştah açıcı, çekici
+scrupule | nm | угрызение совести, сомнение | scruple | vicdani tereddüt
+hésitation | nf | колебание | hesitation | tereddüt
+apercevoir | v | заметить | to catch sight of | fark etmek, görmek
+rester | v | оставаться | to stay, to remain | kalmak
+rien | pron | ничего | nothing | hiçbir şey
+rentrer | v | возвращаться (домой) | to come back, to go home | eve dönmek
+figer | v | замереть, застыть | to freeze, to stop dead | donmak, kalakalmak
+moindre | adj | малейший | slightest | en ufak
+colère | nf | гнев | anger | öfke
+faufiler | v | проскользнуть (se faufiler) | to slip through (se faufiler) | sıvışmak (se faufiler)
+attendre | v | ждать | to wait | beklemek
+orage | nm | гроза, буря | storm | fırtına
+passer | v | проходить, проходить мимо | to pass | geçmek
+malgré | prep | несмотря на | despite | -e rağmen
+chamade | nf | (battre la chamade — бешено колотиться) | (battre la chamade — to pound) | (battre la chamade — küt küt atmak)
+tête | nf | голова | head | baş
+bas | adj | низкий (la tête basse — с поникшей головой) | low (la tête basse — head bowed) | alçak (la tête basse — başı eğik)
+regretter | v | сожалеть | to regret | pişman olmak
+sincèrement | adv | искренне | sincerely | içtenlikle
+longuement | adv | долго, подолгу | at length | uzun uzun
+lui | pron | ему, ей; ему/ей (косвенное дополнение) | him, her, to him/her | ona (dolaylı tümleç)
+éclairer | v | освещать | to light up | aydınlatmak
+visage | nm | лицо | face | yüz
+répondre | v | отвечать | to answer | cevap vermek
+faute | nf | вина, ошибка | fault, mistake | hata, suç
+on | pron | мы, люди (неопределённо-личное) | one, we, people | biz, insanlar (belirsiz özne)
+taire | v | молчать; (se taire — замолчать) | to keep quiet (se taire — to fall silent) | susmak (se taire — susmak)
+cela | pron | это, то | that | bu, şu
+vrai | adj | настоящий, истинный | true, real | gerçek, doğru
+preuve | nf | доказательство | proof | kanıt
+valoir | v | стоить; (la vérité vaut plus — правда ценнее) | to be worth | değerinde olmak
+bien | adv | хорошо; (bien plus — гораздо больше) | well; (bien plus — much more) | iyi; (bien plus — çok daha fazla)
+importer | v | иметь значение (n'importe quel — любой) | to matter (n'importe quel — any) | önemli olmak (n'importe quel — herhangi bir)
+quel | det | какой | which, what | hangi, ne
+secret | nm | тайна, секрет | secret | sır
+pain | nm | хлеб | bread | ekmek
+chien | nm | собака | dog | köpek
+aussi | adv | тоже, также | also, too | de, da, ayrıca
+manger | v | есть, кушать | to eat | yemek
+content | adj | довольный | happy, pleased | memnun
+ami | nm | друг | friend | arkadaş
+aller | v | идти, ехать | to go | gitmek
+école | nf | школа | school | okul
+avec | prep | с | with | ile
+morceau | nm | кусок | piece | parça
+suite | nf | продолжение (tout de suite — сразу) | continuation (tout de suite — at once) | devam (tout de suite — hemen)
+coin | nm | угол | corner | köşe
+rue | nf | улица | street | sokak
+maigre | adj | худой | thin | zayıf
+alors | adv | тогда, итак | then, so | o zaman, bu yüzden
+couper | v | резать, разрезать | to cut | kesmek
+deux | num | два | two | iki
+moitié | nf | половина | half | yarım
+vite | adv | быстро | quickly | çabuk
+merci | nm | спасибо | thank you | teşekkürler
+queue | nf | хвост | tail | kuyruk
+depuis | prep | с (какого-то времени), с тех пор | since, for | -den beri
+suivre | v | следовать, идти за | to follow | takip etmek
+partout | adv | везде | everywhere | her yerde
+meilleur | adj | лучший | best, better | en iyi, daha iyi
+hiver | nm | зима | winter | kış
+partir | v | уходить, уезжать | to leave | gitmek, ayrılmak
+sac | nm | сумка, рюкзак | bag | çanta
+déjà | adv | уже | already | zaten, çoktan
+trembler | v | дрожать | to tremble, to shiver | titremek
+froid | nm | холод; adj. холодный | cold | soğuk
+côte | nf | ребро; берег | rib; coast | kaburga; kıyı
+œil | nm | глаз | eye | göz
+seul | adj | один, единственный | alone, only | yalnız, tek
+repas | nm | еда, приём пищи | meal | yemek
+matinée | nf | утро (всё утро) | morning | sabah (sabah boyu)
+asseoir | v | сажать; (s'asseoir — садиться) | to seat (s'asseoir — to sit down) | oturtmak (s'asseoir — oturmak)
+près | adv | рядом, близко | near | yakın
+gros | adj | толстый, крупный | big, thick | iri, kalın
+nouveau | adj | новый | new | yeni
+poser | v | класть, положить | to put down | koymak
+genou | nm | колено | knee | diz
+moins | adv | меньше | less | daha az
+heureux | adj | счастливый | happy | mutlu
+jamais | adv | никогда (ne… jamais) | never | asla, hiç
+soir | nm | вечер | evening | akşam
+porte | nf | дверь | door | kapı
+quitter | v | покидать | to leave | ayrılmak, terk etmek
+mourir | v | умирать (mourir de faim — умирать от голода) | to die (mourir de faim — to be starving) | ölmek (mourir de faim — açlıktan ölmek)
+moment | nm | момент, время | moment | an, zaman
+enfin | adv | наконец | finally, at last | sonunda
+presque | adv | почти | almost | neredeyse
+mendier | v | просить милостыню, попрошайничать | to beg | dilenmek
+contenter | v | довольствоваться (se contenter de) | to be satisfied with (se contenter de) | yetinmek (se contenter de)
+plein | adj | полный | full | dolu
+tristesse | nf | грусть | sadness | üzüntü
+blâmer | v | винить, порицать | to blame | suçlamak
+continuer | v | продолжать | to continue | devam etmek
+chemin | nm | путь, дорога | path, way | yol
+réussir | v | удаваться, преуспевать | to succeed | başarmak
+éloigner | v | удаляться (s'éloigner) | to move away (s'éloigner) | uzaklaşmak (s'éloigner)
+accroupi | adj | присевший на корточки | crouching | çömelmiş
+tendre | v | протягивать; adj. нежный | to hold out; tender | uzatmak; şefkatli
+animal | nm | животное | animal | hayvan
+avaler | v | глотать, проглатывать | to swallow | yutmak
+seconde | nf | секунда | second | saniye
+comme | conj | как, словно | like, as | gibi, olarak
+remercier | v | благодарить | to thank | teşekkür etmek
+habitude | nf | привычка (d'habitude — обычно) | habit (d'habitude — usually) | alışkanlık (d'habitude — genellikle)
+léger | adj | лёгкий | light | hafif
+remuer | v | шевелить, вилять | to wag, to stir | kıpırdatmak, sallamak
+glacial | adj | ледяной | icy | buz gibi
+mordre | v | кусать | to bite | ısırmak
+grelotter | v | дрожать (от холода) | to shiver | titremek (soğuktan)
+décharné | adj | измождённый, тощий | emaciated | bir deri bir kemik
+deviner | v | угадывать, различать | to guess, to make out | tahmin etmek, seçmek
+chacun | pron | каждый | each one | herkes, her biri
+fixer | v | пристально смотреть, закреплять | to stare at, to fix | gözlerini dikmek, sabitlemek
+muet | adj | немой, безмолвный | mute, silent | sessiz, dilsiz
+constituer | v | составлять, представлять собой | to constitute | oluşturmak
+unique | adj | единственный | only, unique | tek, eşsiz
+nul | pron | никто, ни один | no one | hiç kimse
+reprocher | v | упрекать | to reproach | sitem etmek
+poursuivre | v | продолжать, преследовать | to continue, to pursue | sürdürmek, kovalamak
+quelque | det | какой-то, несколько | some | bazı, bir
+chose | nf | вещь (quelque chose — что-то) | thing (quelque chose — something) | şey (quelque chose — bir şey)
+refuser | v | отказываться | to refuse | reddetmek
+rompre | v | ломать, разламывать | to break | kırmak
+part | nf | доля, часть | share, part | pay, parça
+bête | nf | животное, зверь | animal, beast | hayvan
+engloutir | v | поглощать, проглатывать | to gobble up | yutmak, silip süpürmek
+garçon | nm | мальчик | boy | oğlan
+sceller | v | скреплять, запечатывать | to seal | mühürlemek
+pacte | nm | договор, союз | pact | anlaşma
+ordinaire | adj | обычный (d'ordinaire — обычно) | ordinary (d'ordinaire — usually) | sıradan (d'ordinaire — genellikle)
+frétillant | adj | виляющий, подвижный | wriggling, wagging | kıpır kıpır
+lors | adv | (depuis lors — с тех пор) | (depuis lors — since then) | (depuis lors — o zamandan beri)
+compagnon | nm | товарищ, спутник | companion | arkadaş, yoldaş
+inséparable | adj | неразлучный | inseparable | ayrılmaz
+recevoir | v | получать | to receive | almak
+savoir | v | знать, уметь | to know | bilmek
+partager | v | делить, делиться | to share | paylaşmak
+pleuvoir | v | идти (о дожде) | to rain | yağmur yağmak
+beaucoup | adv | много | a lot | çok
+oiseau | nm | птица | bird | kuş
+dehors | adv | снаружи, на улице | outside | dışarıda
+eau | nf | вода | water | su
+dormir | v | спать | to sleep | uyumak
+soleil | nm | солнце | sun | güneş
+chanter | v | петь | to sing | şarkı söylemek
+arbre | nm | дерево | tree | ağaç
+trop | adv | слишком | too, too much | çok fazla
+mouillé | adj | мокрый | wet | ıslak
+fenêtre | nf | окно | window | pencere
+aider | v | помогать | to help | yardım etmek
+boîte | nf | коробка | box | kutu
+vieux | adj | старый | old | eski, yaşlı
+pull | nm | свитер | sweater | kazak
+dedans | adv | внутри | inside | içinde
+main | nf | рука (кисть) | hand | el
+feu | nm | огонь | fire | ateş
+chaud | adj | тёплый, горячий | warm, hot | sıcak
+lendemain | nm | следующий день | the next day | ertesi gün
+pendant | prep | во время, в течение | during, for | sırasında, boyunca
+nuit | nf | ночь | night | gece
+pluie | nf | дождь | rain | yağmur
+tomber | v | падать, идти (о дожде) | to fall | düşmek
+jardin | nm | сад | garden | bahçe
+se réfugier | v | укрыться, найти убежище | to take shelter | sığınmak
+assez | adv | достаточно | enough | yeterince
+protéger | v | защищать | to protect | korumak
+trempé | adj | промокший насквозь | soaked | sırılsıklam
+voler | v | летать; красть | to fly; to steal | uçmak; çalmak
+sortir | v | выходить | to go out | çıkmak
+pauvre | adj | бедный, бедняжка | poor | zavallı, fakir
+brûler | v | гореть, жечь | to burn | yanmak
+cheminée | nf | камин, дымоход | fireplace, chimney | şömine, baca
+cesser | v | прекращаться | to stop, to cease | durmak, kesilmek
+endormir | v | усыплять (s'endormir — засыпать) | to put to sleep (s'endormir — to fall asleep) | uyutmak (s'endormir — uykuya dalmak)
+briller | v | сиять, блестеть | to shine | parlamak
+monter | v | подниматься | to go up, to climb | çıkmak
+long | adj | длинный | long | uzun
+chanson | nf | песня | song | şarkı
+façon | nf | способ, манера | way, manner | biçim, yol
+durant | prep | в течение, во время | during | boyunca
+relâche | nm | передышка (sans relâche — без передышки) | respite (sans relâche — without a break) | ara (sans relâche — durmaksızın)
+branche | nf | ветка | branch | dal
+clairsemé | adj | редкий, негустой | sparse | seyrek
+plume | nf | перо | feather | tüy
+parvenir | v | добиваться, удаваться | to manage, to succeed | başarmak
+observer | v | наблюдать | to observe | gözlemlemek
+minuscule | adj | крошечный | tiny | minicik
+boule | nf | комок, шарик | ball | top
+averse | nf | ливень | downpour | sağanak
+intérieur | nm | внутренняя часть (à l'intérieur — внутри) | inside (à l'intérieur — indoors) | iç (à l'intérieur — içeride)
+crépiter | v | потрескивать | to crackle | çıtırdamak
+côté | nm | сторона (à côté de — рядом с) | side (à côté de — next to) | yan (à côté de — yanında)
+flamme | nf | пламя | flame | alev
+laisser | v | оставлять, позволять | to leave, to let | bırakmak, izin vermek
+bout | nm | кончик, конец | tip, end | uç, son
+doigt | nm | палец | finger | parmak
+corps | nm | тело | body | vücut
+inonder | v | заливать (светом), затоплять | to flood | doldurmak, su basmak
+pièce | nf | комната (в доме) | room | oda
+bord | nm | край | edge | kenar
+celui | pron | тот (celui qui — тот, кто) | the one (celui qui — the one who) | o (celui qui — olan kişi)
+sauver | v | спасать | to save | kurtarmak
+répit | nm | передышка | respite | mola, dinlenme
+se blottir | v | прижаться, свернуться клубочком | to curl up | büzülmek, sokulmak
+feuillage | nm | листва | foliage | yaprak örtüsü
+offrir | v | предлагать, дарить | to offer | sunmak, hediye etmek
+guère | adv | едва ли (ne… guère) | hardly | pek (ne… guère)
+protection | nf | защита | protection | koruma
+grelottant | adj | дрожащий | shivering | titreyen
+force | nf | сила | strength | güç
+envoler | v | улететь (s'envoler) | to fly away (s'envoler) | uçup gitmek (s'envoler)
+insomnie | nf | бессонница | insomnia | uykusuzluk
+tenir | v | держать (tenir éveillé — не давать спать) | to hold (tenir éveillé — to keep awake) | tutmak (tenir éveillé — uyanık tutmak)
+éveillé | adj | бодрствующий | awake | uyanık
+scruter | v | пристально разглядывать | to scan, to scrutinise | dikkatle incelemek
+travers | nm | (à travers — через, сквозь) | (à travers — through) | (à travers — içinden)
+vitre | nf | оконное стекло | window pane | pencere camı
+distinguer | v | различать | to make out, to distinguish | ayırt etmek, seçmek
+ombre | nf | тень | shadow | gölge
+garnir | v | наполнять, обкладывать | to line, to fill | doldurmak, döşemek
+élancer | v | (s'élancer — броситься вперёд) | (s'élancer — to dash forward) | (s'élancer — atılmak)
+naufragé | nm | потерпевший крушение | castaway | kazazede
+déposer | v | класть, оставить | to put down | bırakmak
+perler | v | выступать каплями | to bead, to form droplets | damlamak
+afin | prep | (afin que / de — чтобы) | (afin que / de — so that) | (afin que / de — -mek için)
+désaltérer | v | утолять жажду (se désaltérer) | to quench one's thirst (se désaltérer) | susuzluğunu gidermek (se désaltérer)
+frissonner | v | дрожать, вздрагивать | to shiver | ürpermek
+assoupir | v | задремать (s'assoupir) | to doze off (s'assoupir) | uyuklamak (s'assoupir)
+percher | v | усесться (se percher — сесть на ветку) | to perch (se percher) | tünemek (se percher)
+acquitter | v | выплатить, погасить (долг) | to pay off | ödemek (borcu)
+dette | nf | долг | debt | borç
+réclamer | v | требовать | to demand | talep etmek
+geste | nm | жест, поступок | gesture, act | hareket, jest
+bonté | nf | доброта | kindness | iyilik, şefkat
+modeste | adj | скромный | modest | mütevazı
+toujours | adv | всегда | always | her zaman
+écho | nm | эхо | echo | yankı
+poisson | nm | рыба | fish | balık
+vivre | v | жить | to live | yaşamak
+rivière | nf | река | river | nehir
+mer | nf | море | sea | deniz
+mère | nf | мать | mother | anne
+rouge | adj | красный | red | kırmızı
+bleu | adj | синий, голубой | blue | mavi
+beau | adj | красивый | beautiful | güzel
+fois | nf | раз (une fois — один раз) | time (une fois — once) | kez, defa
+calme | adj | спокойный, тихий | calm, quiet | sakin
+chaque | det | каждый | each, every | her
+nager | v | плавать | to swim | yüzmek
+immense | adj | огромный | huge | kocaman, uçsuz bucaksız
+courageux | adj | смелый | brave | cesur
+couleur | nf | цвет | colour | renk
+tranquille | adj | спокойный, мирный | quiet, peaceful | sakin
+connaître | v | знать (кого-то, что-то), быть знакомым | to know (a person, a place) | tanımak
+pierre | nf | камень | stone | taş
+monde | nm | мир | world | dünya
+aimer | v | любить, нравиться | to love, to like | sevmek
+vie | nf | жизнь | life | hayat
+souvent | adv | часто | often | sık sık
+endroit | nm | место | place | yer
+devenir | v | становиться | to become | olmak, dönüşmek
+bouger | v | двигаться | to move | kıpırdamak
+car | conj | потому что, так как | because | çünkü
+perdre | v | терять; проигрывать (se perdre — заблудиться) | to lose (se perdre — to get lost) | kaybetmek (se perdre — kaybolmak)
+retrouver | v | находить снова | to find again | yeniden bulmak
+chez | prep | у, к (кому-то домой) | at the home of | -in evinde
+journée | nf | день (в течение дня) | day (the whole day) | gün (gün boyu)
+expliquer | v | объяснять | to explain | açıklamak
+écouter | v | слушать | to listen | dinlemek
+premier | adj | первый | first | ilk
+reste | nm | остаток | rest, remainder | geri kalan
+te | pron | тебе, тебя | you (object), to you | sana, seni
+ensemble | adv | вместе | together | birlikte
+lumière | nf | свет | light | ışık
+danser | v | танцевать | to dance | dans etmek
+comprendre | v | понимать | to understand | anlamak
+racine | nf | корень | root | kök
+paisible | adj | мирный, спокойный | peaceful | huzurlu
+net | adj | чёткий (s'arrêter net — остановиться как вкопанный) | clear (s'arrêter net — to stop dead) | net (s'arrêter net — olduğu yerde durmak)
+serrer | v | сжимать (le cœur serré — с тяжёлым сердцем) | to squeeze (le cœur serré — with a heavy heart) | sıkmak (le cœur serré — buruk bir kalple)
+pareil | adj | такой же, подобный | similar, such | benzer, aynı
+remarquer | v | замечать | to notice | fark etmek
+air | nm | вид, выражение лица | look, air | görünüş, hava
+inquiet | adj | встревоженный | worried | endişeli
+après | prep | после | after | sonra
+franchir | v | пересекать, преодолевать | to cross | geçmek, aşmak
+frontière | nf | граница | border | sınır
+salé | adj | солёный | salty | tuzlu
+autour | adv | вокруг | around | etrafında
+glisser | v | скользить | to glide, to slide | kaymak
+dorer | v | золотить | to gild, to turn golden | altın rengine boyamak
+royaume | nm | королевство | kingdom | krallık
+chérir | v | дорожить, лелеять | to cherish | değer vermek
+existence | nf | существование, жизнь | existence | varoluş, yaşam
+courant | nm | течение | current | akıntı
+achever | v | заканчивать | to end | bitirmek
+élargir | v | расширять(ся) | to widen | genişletmek
+perte | nf | потеря (à perte de vue — до самого горизонта) | loss (à perte de vue — as far as the eye can see) | kayıp (à perte de vue — göz alabildiğine)
+immobiliser | v | обездвижить (s'immobiliser — замереть) | to immobilise (s'immobiliser — to freeze) | hareketsiz bırakmak (s'immobiliser — donup kalmak)
+lieu | nm | место | place | yer
+égarer | v | потерять(ся), сбиться с пути (s'égarer) | to lose (s'égarer — to get lost) | kaybetmek (s'égarer — yolunu kaybetmek)
+tourmenter | v | мучить | to torment | eziyet etmek
+désir | nm | желание | desire | arzu
+oser | v | осмеливаться | to dare | cesaret etmek
+trouble | nm | смятение, волнение | turmoil, unease | huzursuzluk
+interroger | v | расспрашивать | to question | sorgulamak, sormak
+doucement | adv | тихо, мягко | gently, softly | yavaşça, nazikçe
+quitter | v | покидать | to leave | ayrılmak
+naître | v | рождаться | to be born | doğmak
+capable | adj | способный | capable | yetenekli
+loin | adv | далеко | far | uzakta
+invisible | adj | невидимый | invisible | görünmez
+séparer | v | разделять | to separate | ayırmak
+vaste | adj | обширный | vast | geniş
+ton | det | твой | your | senin
+parapluie | nm | зонт | umbrella | şemsiye
+non | adv | нет | no | hayır
+malade | adj | больной | ill, sick | hasta
+lit | nm | кровать | bed | yatak
+soupe | nf | суп | soup | çorba
+demain | adv | завтра | tomorrow | yarın
+ciel | nm | небо | sky | gökyüzü
+gris | adj | серый | grey | gri
+plaire | v | нравиться (s'il te plaît — пожалуйста) | to please (s'il te plaît — please) | hoşa gitmek (s'il te plaît — lütfen)
+jouer | v | играть | to play | oynamak
+besoin | nm | потребность (avoir besoin de — нуждаться) | need (avoir besoin de — to need) | ihtiyaç (avoir besoin de — ihtiyacı olmak)
+tard | adv | поздно | late | geç
+fièvre | nf | температура, лихорадка | fever | ateş
+tousser | v | кашлять | to cough | öksürmek
+raison | nf | правота, причина (avoir raison — быть правым) | reason (avoir raison — to be right) | neden (avoir raison — haklı olmak)
+conseil | nm | совет | advice | tavsiye
+vous | pron | вы, вас | you | siz
+football | nm | футбол | football | futbol
+hausser | v | пожимать (hausser les épaules — пожать плечами) | to shrug (hausser les épaules) | kaldırmak (hausser les épaules — omuz silkmek)
+épaule | nf | плечо | shoulder | omuz
+temps | nm | время; погода | time; weather | zaman; hava
+heure | nf | час | hour | saat
+nuage | nm | облако, туча | cloud | bulut
+noir | adj | чёрный | black | siyah
+recouvrir | v | покрывать | to cover | kaplamak
+tromper | v | обманывать (se tromper — ошибаться) | to deceive (se tromper — to be wrong) | aldatmak (se tromper — yanılmak)
+os | nm | кость (jusqu'aux os — до костей) | bone (jusqu'aux os — to the bone) | kemik (jusqu'aux os — iliklerine kadar)
+aucun | pron | никакой, ни один | no, none | hiçbir
+reproche | nm | упрёк | reproach | sitem
+caresser | v | гладить | to stroke | okşamak
+cheveu | nm | волос | hair | saç teli
+menaçant | adj | угрожающий | threatening | tehditkâr
+prier | v | просить, молиться (je t'en prie — пожалуйста) | to beg, to pray (je t'en prie — please) | rica etmek, dua etmek (je t'en prie — rica ederim)
+magnifique | adj | великолепный | magnificent | muhteşem
+envahir | v | захватывать, заполнять | to invade | istila etmek, kaplamak
+verser | v | лить (à verse — ливмя) | to pour (à verse — in torrents) | dökmek (à verse — bardaktan boşanırcasına)
+admettre | v | признавать, допускать | to admit | kabul etmek
+dès | prep | уже с, с (момента) | from (the moment) | -den itibaren
+ni | conj | ни | nor | ne
+adresser | v | адресовать, обратиться | to address | yöneltmek
+murmurer | v | шептать | to murmur | fısıldamak
+nous | pron | мы, нас | we, us | biz, bizi
+parfois | adv | иногда | sometimes | bazen
+conseiller | v | советовать | to advise | tavsiye etmek
+arborer | v | выставлять напоказ, иметь вид | to display, to wear | sergilemek, taşımak
+jeter | v | бросать (jeter un coup d'œil — бросить взгляд) | to throw (jeter un coup d'œil — to glance) | atmak (jeter un coup d'œil — göz atmak)
+coup | nm | удар (un coup d'œil — взгляд) | blow (un coup d'œil — a glance) | darbe (un coup d'œil — bir bakış)
+prévenir | v | предупреждать | to warn | uyarmak
+camarade | nm | товарищ, приятель | mate, schoolmate | arkadaş
+partie | nf | партия, игра, часть | game, part | oyun, kısım
+superbe | adj | великолепный | superb | harika
+lourd | adj | тяжёлый | heavy | ağır
+sur-le-champ | adv | немедленно, тотчас | immediately | derhal
+orgueil | nm | гордость, гордыня | pride | gurur
+empêcher | v | мешать, не позволять | to prevent | engellemek
+donc | conj | итак, следовательно | so, therefore | bu yüzden, o halde
+terrasser | v | сразить, свалить | to knock down | yere sermek
+garder | v | хранить, оставаться (garder le lit — не вставать с постели) | to keep (garder le lit — to stay in bed) | tutmak (garder le lit — yatakta kalmak)
+priver | v | лишать | to deprive | mahrum etmek
+sortie | nf | выход, прогулка | outing, exit | çıkış, gezinti
+bouillon | nm | бульон | broth | et suyu
+fumant | adj | дымящийся | steaming | tüten
+chevet | nm | изголовье (au chevet — у постели) | bedside (au chevet) | yatak başı (au chevet)
+faible | adj | слабый | weak | zayıf
+éviter | v | избегать | to avoid | kaçınmak
+simplement | adv | просто | simply | sadece
+payer | v | платить | to pay | ödemek
+cher | adj | дорогой | expensive, dear | pahalı, aziz
+leçon | nf | урок | lesson | ders
+suggérer | v | предлагать (идею), намекать | to suggest | önermek
+pont | nm | мост | bridge | köprü
+casser | v | ломать | to break | kırmak
+bois | nm | дерево (материал), дрова | wood | odun, ahşap
+apporter | v | приносить | to bring | getirmek
+corde | nf | верёвка | rope | ip
+aide | nf | помощь | help | yardım
+maintenant | adv | теперь, сейчас | now | şimdi
+fruit | nm | фрукт, плод | fruit | meyve
+porter | v | нести, носить | to carry, to wear | taşımak, giymek
+parce | adv | (parce que — потому что) | (parce que — because) | (parce que — çünkü)
+montrer | v | показывать | to show | göstermek
+travailler | v | работать | to work | çalışmak
+trois | num | три | three | üç
+traverser | v | пересекать, переходить | to cross | geçmek
+décider | v | решать | to decide | karar vermek
+pousser | v | расти; толкать | to grow; to push | büyümek; itmek
+couvrir | v | покрывать | to cover | kaplamak
+malheureusement | adv | к сожалению | unfortunately | maalesef
+mouiller | v | мочить (se mouiller — промокнуть) | to wet (se mouiller — to get wet) | ıslatmak (se mouiller — ıslanmak)
+abord | nm | (d'abord — сначала) | (d'abord — first) | (d'abord — önce)
+ajouter | v | добавлять | to add | eklemek
+malin | adj | хитрый, смышлёный | clever, cunning | kurnaz, zeki
+comment | adv | как | how | nasıl
+attacher | v | привязывать | to tie | bağlamak
+dessus | adv | сверху, над (au-dessus) | on top, above | üstünde
+nœud | nm | узел | knot | düğüm
+solide | adj | прочный | solid, strong | sağlam
+coucher | v | укладывать (le coucher du soleil — закат) | to put to bed (le coucher du soleil — sunset) | yatırmak (le coucher du soleil — gün batımı)
+atteindre | v | достигать | to reach | ulaşmak
+rive | nf | берег | bank, shore | kıyı
+crouler | v | гнуться, рушиться (crouler sous — ломиться от) | to collapse (crouler sous — to be laden with) | çökmek (crouler sous — -in ağırlığından bükülmek)
+s'effondrer | v | рухнуть | to collapse | çökmek
+souhaiter | v | желать | to wish | dilemek
+affirmer | v | утверждать | to claim, to assert | iddia etmek
+haut | adj | высокий (à voix haute — вслух) | high (à voix haute — aloud) | yüksek (à voix haute — yüksek sesle)
+bec | nm | клюв | beak | gaga
+quant | adv | (quant à — что касается) | (quant à — as for) | (quant à — gelince)
+déclarer | v | заявлять | to declare | ilan etmek
+traîner | v | тащить, волочить | to drag | sürüklemek
+assembler | v | собирать, соединять | to assemble | birleştirmek
+prêt | adj | готовый | ready | hazır
+fêter | v | праздновать | to celebrate | kutlamak
+leur | det | их | their | onların
+réussite | nf | успех | success | başarı
+séparément | adv | по отдельности | separately | ayrı ayrı
+échouer | v | терпеть неудачу | to fail | başarısız olmak
+unir | v | объединять | to unite | birleştirmek
+réaliser | v | осуществлять, выполнять | to achieve, to carry out | gerçekleştirmek
+sembler | v | казаться | to seem | görünmek
+impossible | adj | невозможный | impossible | imkânsız
+résoudre | v | решать, постановить | to resolve, to decide | çözmek, karar vermek
+gagner | v | выигрывать; добираться до | to win; to reach | kazanmak; ulaşmak
+dresser | v | воздвигать (se dresser — возвышаться) | to erect (se dresser — to stand tall) | dikmek (se dresser — yükselmek)
+ployer | v | гнуться, сгибаться | to bend | eğilmek
+poids | nm | вес, тяжесть | weight | ağırlık
+hélas | interj | увы | alas | ne yazık ki
+se soucier | v | заботиться (se soucier de — беспокоиться о) | to care (se soucier de) | önemsemek (se soucier de)
+patte | nf | лапа | paw | pati
+prétendre | v | утверждать, заявлять | to claim | iddia etmek
+robuste | adj | крепкий, выносливый | sturdy | dayanıklı, sağlam
+renchérir | v | добавить, поддержать | to add, to go one better | üstüne eklemek
+ruser | v | хитрить | to be cunning | kurnazlık yapmak
+conclure | v | заканчивать, заключить | to conclude | sonlandırmak, sonuçlandırmak
+apprendre | v | учить(ся); обучать | to learn; to teach | öğrenmek; öğretmek
+céder | v | уступать, поддаваться | to give way | pes etmek, çökmek
+crépuscule | nm | сумерки | twilight | alacakaranlık
+flot | nm | волна, поток | wave | dalga
+patience | nf | терпение | patience | sabır
+orfèvre | nm | ювелир | goldsmith | kuyumcu
+enjamber | v | перекинуться через, перешагнуть | to span | üzerinden geçmek
+isolément | adv | порознь | in isolation | tek başına
+additionner | v | складывать, соединять | to add up | toplamak
+talent | nm | талант | talent | yetenek
+paraître | v | казаться, выглядеть | to appear, to seem | görünmek

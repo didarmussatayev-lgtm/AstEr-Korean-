@@ -1,8 +1,25 @@
-import type { Card, ExamResult, LessonResume, Progress } from './types';
+import type { Card, ExamResult, LessonResume, Progress, StoryLang, StoryState } from './types';
 
 const union = <T,>(a: T[] = [], b: T[] = []) => Array.from(new Set([...a, ...b]));
 
 const betterCard = (a: Card, b: Card): Card => (b.reps > a.reps || (b.reps === a.reps && b.due > a.due) ? b : a);
+
+/** dictionary words: the newest change of a word wins; stories unlocked / read are united; the level comes from the newer copy */
+export function mergeStories(remote: Progress['stories'], local: Progress['stories'], preferLocal: boolean): Progress['stories'] {
+  const out: Partial<Record<StoryLang, StoryState>> = {};
+  for (const lang of ['fr', 'ko'] as StoryLang[]) {
+    const a = remote?.[lang];
+    const b = local?.[lang];
+    if (!a && !b) continue;
+    const dict = { ...(a?.dict ?? {}) };
+    for (const [w, e] of Object.entries(b?.dict ?? {})) if (!dict[w] || e.t > dict[w].t) dict[w] = e;
+    const unlocked = { ...(a?.unlocked ?? {}) };
+    for (const [id, d] of Object.entries(b?.unlocked ?? {})) if (!unlocked[id] || d < unlocked[id]) unlocked[id] = d;
+    const pick = preferLocal ? b ?? a : a ?? b;
+    out[lang] = { dict, unlocked, read: union(a?.read, b?.read), level: pick?.level ?? 'A1' };
+  }
+  return out;
+}
 
 /**
  * Combines two copies of one student's progress without losing anything: finished lessons and letters are united,
@@ -35,6 +52,7 @@ export function mergeProgress(local: Progress, remote: Progress | null): Progres
     exams,
     resume: { ...resume, ...Object.fromEntries(Object.entries(newer.resume ?? {}).filter(([id]) => !lessons.includes(id))) },
     granted: remote.granted ?? [],
+    stories: mergeStories(remote.stories, local.stories, local.updatedAt >= remote.updatedAt),
     updatedAt: Math.max(remote.updatedAt, local.updatedAt),
   };
 }

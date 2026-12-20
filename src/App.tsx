@@ -9,6 +9,8 @@ import Account from './pages/Account';
 import Exam from './pages/Exam';
 import Courses from './pages/Courses';
 import Audio from './pages/Audio';
+import Stories from './pages/Stories';
+import StoryReader from './pages/StoryReader';
 import CourseSoon from './pages/CourseSoon';
 import { useCourse } from './lib/course';
 import { backend } from './lib/backend';
@@ -85,6 +87,8 @@ export default function App() {
           <Route path="/lesson/:id" element={<Lesson />} />
           <Route path="/exam/:id" element={<Exam />} />
           <Route path="/audio" element={<Audio />} />
+          <Route path="/stories" element={<Stories />} />
+          <Route path="/stories/:lang/:id" element={<StoryReader />} />
           <Route path="/review" element={<Review />} />
           <Route path="/account" element={<Account />} />
           <Route path="*" element={home} />
@@ -94,6 +98,7 @@ export default function App() {
         <NavLink to="/" end><span>🏠</span>{t('home')}</NavLink>
         {course.id !== 'chinese' && <NavLink to="/hangul"><span className="ko">한</span>{t('hangul')}</NavLink>}
         {course.id === 'chinese' && <NavLink to="/audio"><span>🎧</span>{tx({ ru: 'Аудио', en: 'Audio', kk: 'Аудио', tr: 'Ses' })}</NavLink>}
+        <NavLink to="/stories"><span>📖</span>{tx({ ru: 'Рассказы', en: 'Stories', kk: 'Әңгімелер', tr: 'Hikâyeler' })}</NavLink>
         <NavLink to="/review"><span>🃏{dueCount > 0 && <i className="badge">{dueCount}</i>}</span>{t('review')}</NavLink>
         <NavLink to="/account"><span>👤</span>{t('account')}</NavLink>
       </nav>

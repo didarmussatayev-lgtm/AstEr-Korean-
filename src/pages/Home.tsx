@@ -50,6 +50,13 @@ export default function Home() {
         )}
       </Card>
 
+      <Card className="review-cta">
+        <h2>📖 {tx({ ru: 'Рассказ на сегодня', en: 'Story of the day', kk: 'Бүгінгі әңгіме', tr: 'Günün hikâyesi' })}</h2>
+        <Link className="btn" to="/stories">
+          {tx({ ru: 'Читать рассказы', en: 'Read stories', kk: 'Әңгімелерді оқу', tr: 'Hikâyeleri oku' })}
+        </Link>
+      </Card>
+
       {sections.map((sec) => (
         <div key={sec.key} className="stack">
           {sec.title && (
