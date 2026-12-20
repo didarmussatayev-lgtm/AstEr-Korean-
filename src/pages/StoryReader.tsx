@@ -69,11 +69,11 @@ export default function StoryReader() {
   const sheet = () => {
     if (!sel) return null;
     return (
-      <div className="sheet" role="dialog" aria-label="Word">
-        <button type="button" className="sheet-x" aria-label="Close" onClick={() => setSel(null)}>
+      <div className="word-sheet" role="dialog" aria-label="Word">
+        <button type="button" className="word-sheet-x" aria-label="Close" onClick={() => setSel(null)}>
           ×
         </button>
-        <div className="sheet-head">
+        <div className="word-sheet-head">
           <b className="ko big">{sel.surface}</b>
           <button type="button" className="speak" aria-label="Listen" onClick={() => speakIn(sel.surface, lang)}>
             🔊
@@ -189,7 +189,7 @@ export default function StoryReader() {
           : tx({ ru: 'Прочитано (+10 XP)', en: 'Mark as read (+10 XP)', kk: 'Оқылды (+10 XP)', tr: 'Okundu (+10 XP)' })}
       </button>
       {sheet()}
-      {sel && <div className="sheet-space" />}
+      {sel && <div className="word-sheet-space" />}
     </div>
   );
 }
