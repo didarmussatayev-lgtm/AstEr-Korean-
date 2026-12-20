@@ -6,7 +6,7 @@ import { LEVELS, loadPack } from '../data/stories';
 import type { KoMorph, LexEntry, StoryLevel, StoryPack, Token } from '../data/stories';
 import type { StoryLang } from '../lib/types';
 import { dictWords, emptyStory, frenchFormNote, pick, POS_LABEL } from '../lib/stories';
-import { canSpeak, speakIn } from '../lib/speak';
+import { canSpeak, speakIn, speakText, stopSpeaking } from '../lib/speak';
 import { Card } from '../components/ui';
 
 type Sel = ({ kind: 'fr'; surface: string; lemma: string } | { kind: 'ko'; surface: string; morphs: KoMorph[] }) & { at: string };
@@ -22,6 +22,7 @@ export default function StoryReader() {
   const { p, storyWord, storyRead, storyLevel } = useProgress();
   const [pack, setPack] = useState<StoryPack | null>(null);
   const [sel, setSel] = useState<Sel | null>(null);
+  const [playing, setPlaying] = useState(false);
   const st = p.stories?.[lang] ?? emptyStory();
   const level = (LEVELS as readonly string[]).includes(st.level) ? (st.level as StoryLevel) : 'A1';
 
@@ -32,7 +33,13 @@ export default function StoryReader() {
       live = false;
     };
   }, [lang]);
-  useEffect(() => setSel(null), [level, id]);
+  useEffect(() => {
+    setSel(null);
+    stopSpeaking();
+    setPlaying(false);
+  }, [level, id]);
+  // leaving the page stops the reading
+  useEffect(() => () => stopSpeaking(), []);
 
   const story = pack?.stories.find((s) => String(s.id) === id);
   const words = useMemo(() => new Set(dictWords(st)), [st]);
@@ -151,8 +158,22 @@ export default function StoryReader() {
         ))}
       </div>
       {canSpeak() && (
-        <button type="button" className="btn small" onClick={() => speakIn(plain.replace(/\n/g, ' '), lang, 0.8)}>
-          ▶ {tx({ ru: 'Слушать рассказ', en: 'Listen to the story', kk: 'Тыңдау', tr: 'Hikâyeyi dinle' })}
+        <button
+          type="button"
+          className={`btn small ${playing ? 'bad' : ''}`}
+          onClick={() => {
+            if (playing) {
+              stopSpeaking();
+              setPlaying(false);
+            } else {
+              setPlaying(true);
+              speakText(plain, lang, 0.8, () => setPlaying(false));
+            }
+          }}
+        >
+          {playing
+            ? `⏹ ${tx({ ru: 'Остановить', en: 'Stop', kk: 'Тоқтату', tr: 'Durdur' })}`
+            : `▶ ${tx({ ru: 'Слушать рассказ', en: 'Listen to the story', kk: 'Тыңдау', tr: 'Hikâyeyi dinle' })}`}
         </button>
       )}
 
