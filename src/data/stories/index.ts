@@ -41,7 +41,21 @@ export interface StoryPack {
   lex: Record<string, LexEntry>;
   /** Korean grammar labels: 'form/TAG' */
   gram?: Record<string, Trio>;
+  /**
+   * exact forms of words (see tools/stories/forms.py). French: 'surface|lemma' -> [[tense, persons, Russian], ...] (persons '1s/3s', for the
+   * past participle gender+number) or [kind, '', Russian] for nouns and adjectives; Korean: 'word|dictionary form of the first verb' -> KoForm.
+   */
+  forms?: Record<string, unknown>;
 }
+export interface KoForm {
+  /** fin: a sentence ending, mod: before a noun, conn: joins clauses, nom: noun form (-기), stem */
+  k: 'fin' | 'mod' | 'conn' | 'nom' | 'stem';
+  t: 'past' | 'pres' | 'fut';
+  s: string;
+  h: 0 | 1;
+  ru?: string;
+}
+export type FrRow = [kind: string, persons: string, ru: string];
 
 const cache: Partial<Record<StoryLang, Promise<StoryPack>>> = {};
 

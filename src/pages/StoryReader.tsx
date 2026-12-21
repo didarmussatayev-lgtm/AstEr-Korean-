@@ -5,7 +5,8 @@ import { useProgress } from '../lib/progress';
 import { LEVELS, loadPack } from '../data/stories';
 import type { KoMorph, LexEntry, StoryLevel, StoryPack, Token } from '../data/stories';
 import type { StoryLang } from '../lib/types';
-import { dictWords, emptyStory, frenchFormNote, pick, POS_LABEL } from '../lib/stories';
+import { dictWords, emptyStory, frenchFormNote, frenchForms, koreanForm, pick, POS_LABEL } from '../lib/stories';
+import type { FormLine } from '../lib/stories';
 import { canSpeak, speakIn, speakText, stopSpeaking } from '../lib/speak';
 import { Card } from '../components/ui';
 
@@ -73,6 +74,21 @@ export default function StoryReader() {
     );
   };
 
+  const ruUi = ui === 'ru' || ui === 'kk';
+  const formBox = (lines: FormLine[]) =>
+    lines.length === 0 ? null : (
+      <div className="form-box">
+        <b>{tx({ ru: 'Точная форма слова', en: 'Exact form of the word', kk: 'Сөздің нақты формасы', tr: 'Sözcüğün tam biçimi' })}</b>
+        {lines.map((l, i) => (
+          <div key={i} className="form-line">
+            <div className="form-title">{l.title}</div>
+            {l.detail && <div className="muted">{l.detail}</div>}
+            {l.ru && ruUi && <div className="form-ru">→ «{l.ru}»</div>}
+          </div>
+        ))}
+      </div>
+    );
+
   const sheet = () => {
     if (!sel) return null;
     return (
@@ -88,7 +104,9 @@ export default function StoryReader() {
         </div>
         {sel.kind === 'fr' && (() => {
           const e = pack.lex[sel.lemma];
-          const note = frenchFormNote(sel.surface, sel.lemma, e?.p ?? '', ui);
+          const [pi, ti] = sel.at.split(':').map(Number);
+          const lines = frenchForms(text[pi], ti, pack, ui);
+          const note = lines.length ? null : frenchFormNote(sel.surface, sel.lemma, e?.p ?? '', ui);
           return (
             <>
               {sel.surface.toLowerCase() !== sel.lemma && (
@@ -102,10 +120,16 @@ export default function StoryReader() {
               <p className="gloss-line">
                 <b>{lexLine(e)}</b> <span className="muted">· {posLine(e)}</span>
               </p>
+              {formBox(lines)}
               {note && <p className="muted note">{note}</p>}
               {addButton(sel.lemma)}
             </>
           );
+        })()}
+        {sel.kind === 'ko' && (() => {
+          const head = sel.morphs.find((m) => ['VV', 'VA', 'VX', 'VCP', 'VCN'].includes(m[1]) && m[2])?.[2];
+          const line = head ? koreanForm(pack, sel.surface, head, ui) : null;
+          return formBox(line ? [line] : []);
         })()}
         {sel.kind === 'ko' && (
           <div className="morphs">
