@@ -5,6 +5,8 @@ Usage: python3 tools/stories/build.py
 """
 import json, re, sys, os, glob
 import simplemma
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import forms as F
 from kiwipiepy import Kiwi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -177,7 +179,53 @@ def main():
                                 if m[2]: used.add(m[2])
         for s in stories:
             for level in LEVELS: walk(s['levels'][level])
+        fforms = {}
+        if lang == 'fr':
+            cache = {}
+            seen = set()
+            for s in stories:
+                for level in LEVELS:
+                    for par in s['levels'][level]:
+                        for t in par:
+                            if isinstance(t, list): seen.add((t[0], t[1]))
+            for surface, lemma in sorted(seen):
+                e = lex.get(lemma)
+                if not e: continue
+                low = surface.lower().replace('’', "'")
+                key = f'{low}|{lemma}'
+                if e['p'] == 'v':
+                    inf = lemma[3:] if lemma.startswith('se ') else lemma[2:] if lemma.startswith("s'") else lemma
+                    if inf not in cache: cache[inf] = F.conj_forms(inf)
+                    an = cache[inf].get(low.split('-')[-1] if False else low)
+                    if not an: continue
+                    ru_inf = F.RU_BY_LEMMA[lemma] if lemma in F.RU_BY_LEMMA else F.ru_first(e['ru'])
+                    by = {}
+                    for tense, person in an: by.setdefault(tense, set()).add(person)
+                    rows = []
+                    for tense in ('pres', 'imp', 'fut', 'ps', 'cond', 'subj', 'subjimp', 'imper', 'ppres', 'ppast', 'inf'):
+                        if tense in by:
+                            persons = sorted(by[tense])
+                            ru_ = (F.ru_verb(ru_inf, 'ps', {'3s', '3p'}) if tense == 'ppast' else F.ru_verb(ru_inf, tense, by[tense])) if ru_inf else None
+                            rows.append([tense, '/'.join(persons), ru_ or ''])
+                    # the most common readings first, at most 3
+                    fforms[key] = rows[:3]
+                else:
+                    r = F.noun_adj(surface, lemma, e['p'], e['ru'])
+                    if r: fforms[key] = [r]
         data = {'lang': lang, 'stories': stories, 'lex': {k: v for k, v in lex.items() if k in used}}
+        if lang == 'fr': data['forms'] = fforms
+        if lang == 'ko':
+            kforms = {}
+            for s_ in stories:
+                for level in LEVELS:
+                    for par in s_['levels'][level]:
+                        for t in par:
+                            if isinstance(t, list):
+                                r = F.ko_form(t[1], lex)
+                                if r:
+                                    head = next(m[2] for m in t[1] if m[1] in F.VERBAL and m[2])
+                                    kforms[f'{t[0]}|{head}'] = r
+            data['forms'] = kforms
         if lang == 'ko': data['gram'] = gram
         json.dump(data, open(os.path.join(OUT, f'{lang}.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
         report[lang] = (missing, missing_g)

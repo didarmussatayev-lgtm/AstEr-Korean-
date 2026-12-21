@@ -336,3 +336,7 @@ rt { font-size: .55em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .morph { border-top: 1px solid var(--line); padding: .5rem 0; }
 .morph.grammar { padding: .3rem 0; }
 .back { text-decoration: none; font-weight: 600; }
+
+.form-box { background: var(--brand-soft); border-radius: 12px; padding: .6rem .8rem; margin: .5rem 0; display: grid; gap: .4rem; }
+.form-title { font-weight: 700; }
+.form-ru { font-size: 1.05rem; font-weight: 700; color: var(--brand); }
