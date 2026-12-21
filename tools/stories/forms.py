@@ -195,13 +195,13 @@ def _six(p, perf):
         if x: out.append(x.word)
     return ' / '.join(out)
 
-def ko_ru(key, ru_gloss, pos, tense, kind, mod=None):
+def ko_ru(key, ru_gloss, pos, tense, kind, mod=None, retro=False):
     """Russian rendering of a Korean verb / adjective form; kind: 'fin' (a sentence ending) or 'mod' (modifier before a noun)"""
     if key in KO_COPULA and kind == 'fin':
         return KO_COPULA[key].get(tense)
     word = ru_first(ru_gloss)
     if pos == 'v':
-        if tense == 'past' or mod == 'past':
+        if (tense == 'past' or mod == 'past') and not retro:
             word = PERF.get(word, word)
         p = _inf(word)
         if not p: return None
@@ -276,7 +276,7 @@ def ko_form(morphs, lex):
         if f == '던': mod = 'past'
         if f in ('ㄴ', '은') and pos == 'adj': mod = 'pres'
         out.update(k='mod', t=mod, s=('retro' if f == '던' else ''))
-        r = ko_ru(key, gloss, pos, mod, 'mod', mod)
+        r = ko_ru(key, gloss, pos, mod, 'mod', mod, retro=(f == '던'))
         if r: out['ru'] = r
     elif tag == 'ETN':
         out.update(k='nom', t='past' if past else 'pres', s='')
