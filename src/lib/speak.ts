@@ -42,6 +42,35 @@ export function speakIn(text: string, lang: 'ko' | 'fr', rate = 0.85) {
   window.speechSynthesis.speak(u);
 }
 
+/** reads a long text sentence by sentence (browsers cut long utterances); onEnd runs when it is finished or stopped */
+let reading = 0;
+export function speakText(text: string, lang: 'ko' | 'fr', rate = 0.8, onEnd?: () => void) {
+  if (!canSpeak()) return;
+  window.speechSynthesis.cancel();
+  const mine = ++reading;
+  const parts = text.split(/(?<=[.!?。？！])\s+|\n+/).map((x) => x.trim()).filter(Boolean);
+  const v = voiceFor(lang);
+  parts.forEach((part, i) => {
+    const u = new SpeechSynthesisUtterance(part);
+    u.lang = lang === 'fr' ? 'fr-FR' : 'ko-KR';
+    u.rate = rate;
+    if (v) u.voice = v;
+    {
+      u.onend = () => {
+        if (i === parts.length - 1 && mine === reading) onEnd?.();
+      };
+      u.onerror = () => {
+        if (mine === reading) onEnd?.();
+      };
+    }
+    window.speechSynthesis.speak(u);
+  });
+}
+
+export function stopSpeaking() {
+  if (canSpeak()) window.speechSynthesis.cancel();
+}
+
 /** reads several lines one after another */
 export function speakAll(lines: string[], rate = 0.85) {
   if (!canSpeak()) return;
