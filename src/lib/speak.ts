@@ -42,29 +42,82 @@ export function speakIn(text: string, lang: 'ko' | 'fr', rate = 0.85) {
   window.speechSynthesis.speak(u);
 }
 
-/** reads a long text sentence by sentence (browsers cut long utterances); onEnd runs when it is finished or stopped */
-let reading = 0;
-export function speakText(text: string, lang: 'ko' | 'fr', rate = 0.8, onEnd?: () => void) {
+/**
+ * Reads a story sentence by sentence (browsers cut long utterances). It can be paused and continued from the same sentence,
+ * so that a word or a sentence can be listened to in between. State changes are reported through onState.
+ */
+export type ReadState = 'idle' | 'playing' | 'paused';
+const reader: { parts: string[]; i: number; lang: 'ko' | 'fr'; rate: number; gen: number; state: ReadState; onState?: (s: ReadState) => void } = {
+  parts: [], i: 0, lang: 'ko', rate: 0.8, gen: 0, state: 'idle',
+};
+
+const setState = (s: ReadState) => {
+  reader.state = s;
+  reader.onState?.(s);
+};
+
+function readNext() {
+  if (!canSpeak()) return;
+  if (reader.i >= reader.parts.length) {
+    reader.parts = [];
+    reader.i = 0;
+    setState('idle');
+    return;
+  }
+  const mine = reader.gen;
+  const u = new SpeechSynthesisUtterance(reader.parts[reader.i]);
+  u.lang = reader.lang === 'fr' ? 'fr-FR' : 'ko-KR';
+  u.rate = reader.rate;
+  const v = voiceFor(reader.lang);
+  if (v) u.voice = v;
+  u.onend = () => {
+    if (mine !== reader.gen) return;
+    reader.i += 1;
+    readNext();
+  };
+  u.onerror = () => {
+    if (mine !== reader.gen) return;
+    setState('idle');
+  };
+  window.speechSynthesis.speak(u);
+}
+
+export function storyPlay(text: string, lang: 'ko' | 'fr', rate = 0.8, onState?: (s: ReadState) => void) {
   if (!canSpeak()) return;
   window.speechSynthesis.cancel();
-  const mine = ++reading;
-  const parts = text.split(/(?<=[.!?。？！])\s+|\n+/).map((x) => x.trim()).filter(Boolean);
-  const v = voiceFor(lang);
-  parts.forEach((part, i) => {
-    const u = new SpeechSynthesisUtterance(part);
-    u.lang = lang === 'fr' ? 'fr-FR' : 'ko-KR';
-    u.rate = rate;
-    if (v) u.voice = v;
-    {
-      u.onend = () => {
-        if (i === parts.length - 1 && mine === reading) onEnd?.();
-      };
-      u.onerror = () => {
-        if (mine === reading) onEnd?.();
-      };
-    }
-    window.speechSynthesis.speak(u);
-  });
+  reader.gen += 1;
+  reader.parts = text.split(/(?<=[.!?。？！])\s+|\n+/).map((x) => x.trim()).filter(Boolean);
+  reader.i = 0;
+  reader.lang = lang;
+  reader.rate = rate;
+  reader.onState = onState;
+  setState('playing');
+  readNext();
+}
+
+/** stops at once and remembers the sentence: «continue» starts it again */
+export function storyPause() {
+  if (reader.state !== 'playing') return;
+  reader.gen += 1;
+  window.speechSynthesis.cancel();
+  setState('paused');
+}
+
+export function storyResume() {
+  if (reader.state !== 'paused') return;
+  reader.gen += 1;
+  window.speechSynthesis.cancel();
+  setState('playing');
+  readNext();
+}
+
+export function storyStop() {
+  const had = reader.state !== 'idle';
+  reader.gen += 1;
+  reader.parts = [];
+  reader.i = 0;
+  if (canSpeak()) window.speechSynthesis.cancel();
+  if (had) setState('idle');
 }
 
 export function stopSpeaking() {

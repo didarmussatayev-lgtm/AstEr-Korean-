@@ -7,10 +7,25 @@ import type { KoMorph, LexEntry, StoryLevel, StoryPack, Token } from '../data/st
 import type { StoryLang } from '../lib/types';
 import { dictWords, emptyStory, frenchFormNote, frenchForms, koreanForm, pick, POS_LABEL } from '../lib/stories';
 import type { FormLine } from '../lib/stories';
-import { canSpeak, speakIn, speakText, stopSpeaking } from '../lib/speak';
+import { canSpeak, speakIn, storyPause, storyPlay, storyResume, storyStop } from '../lib/speak';
+import type { ReadState } from '../lib/speak';
 import { Card } from '../components/ui';
 
 type Sel = ({ kind: 'fr'; surface: string; lemma: string } | { kind: 'ko'; surface: string; morphs: KoMorph[] }) & { at: string };
+
+/** the sentence of a paragraph that contains the word number k */
+function sentenceAt(par: Token[], k: number): string {
+  const parts = par.map((t) => (typeof t === 'string' ? t : t[0]));
+  const text = parts.join('');
+  const from = parts.slice(0, k).join('').length;
+  const to = from + parts[k].length;
+  const end = /[.!?。？！]/;
+  let a = from;
+  while (a > 0 && !end.test(text[a - 1])) a -= 1;
+  let b = to;
+  while (b < text.length && !end.test(text[b - 1])) b += 1;
+  return text.slice(a, b).replace(/^[^\p{L}\p{N}]+/u, '').trim();
+}
 
 const HAN_SUFFIX = { ru: '-하다: делает слово глаголом или прилагательным', en: '-하다: makes the word a verb or adjective', tr: '-하다: sözcüğü fiil veya sıfat yapar' };
 
@@ -23,7 +38,7 @@ export default function StoryReader() {
   const { p, storyWord, storyRead, storyLevel } = useProgress();
   const [pack, setPack] = useState<StoryPack | null>(null);
   const [sel, setSel] = useState<Sel | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [reading, setReading] = useState<ReadState>('idle');
   const st = p.stories?.[lang] ?? emptyStory();
   const level = (LEVELS as readonly string[]).includes(st.level) ? (st.level as StoryLevel) : 'A1';
 
@@ -36,11 +51,11 @@ export default function StoryReader() {
   }, [lang]);
   useEffect(() => {
     setSel(null);
-    stopSpeaking();
-    setPlaying(false);
+    storyStop();
+    setReading('idle');
   }, [level, id]);
   // leaving the page stops the reading
-  useEffect(() => () => stopSpeaking(), []);
+  useEffect(() => () => storyStop(), []);
 
   const story = pack?.stories.find((s) => String(s.id) === id);
   const words = useMemo(() => new Set(dictWords(st)), [st]);
@@ -74,6 +89,36 @@ export default function StoryReader() {
     );
   };
 
+  const controls = () => (
+    <div className="player">
+      {reading === 'idle' && (
+        <button type="button" className="btn small" onClick={() => storyPlay(plain, lang, 0.8, setReading)}>
+          ▶ {tx({ ru: 'Слушать рассказ', en: 'Listen to the story', kk: 'Тыңдау', tr: 'Hikâyeyi dinle' })}
+        </button>
+      )}
+      {reading === 'playing' && (
+        <button type="button" className="btn small" onClick={storyPause}>
+          ⏸ {tx({ ru: 'Пауза', en: 'Pause', kk: 'Үзіліс', tr: 'Duraklat' })}
+        </button>
+      )}
+      {reading === 'paused' && (
+        <button type="button" className="btn small primary" onClick={storyResume}>
+          ▶ {tx({ ru: 'Продолжить', en: 'Continue', kk: 'Жалғастыру', tr: 'Devam et' })}
+        </button>
+      )}
+      {reading !== 'idle' && (
+        <button type="button" className="btn small bad" onClick={storyStop}>
+          ⏹ {tx({ ru: 'Стоп', en: 'Stop', kk: 'Тоқтату', tr: 'Durdur' })}
+        </button>
+      )}
+    </div>
+  );
+
+  /** a word or a sentence: the reading of the story is paused first and can be continued afterwards */
+  const hear = (t: string) => {
+    if (reading === 'playing') storyPause();
+    speakIn(t, lang);
+  };
   const ruUi = ui === 'ru' || ui === 'kk';
   const formBox = (lines: FormLine[]) =>
     lines.length === 0 ? null : (
@@ -98,10 +143,14 @@ export default function StoryReader() {
         </button>
         <div className="word-sheet-head">
           <b className="ko big">{sel.surface}</b>
-          <button type="button" className="speak" aria-label="Listen" onClick={() => speakIn(sel.surface, lang)}>
+          <button type="button" className="speak" aria-label="Listen" onClick={() => hear(sel.surface)}>
             🔊
           </button>
+          <button type="button" className="btn small" onClick={() => hear(sentenceAt(text[Number(sel.at.split(':')[0])], Number(sel.at.split(':')[1])))}>
+            🔊 {tx({ ru: 'Предложение', en: 'Sentence', kk: 'Сөйлем', tr: 'Cümle' })}
+          </button>
         </div>
+        {canSpeak() && reading !== 'idle' && controls()}
         {sel.kind === 'fr' && (() => {
           const e = pack.lex[sel.lemma];
           const [pi, ti] = sel.at.split(':').map(Number);
@@ -112,7 +161,7 @@ export default function StoryReader() {
               {sel.surface.toLowerCase() !== sel.lemma && (
                 <p>
                   <span className="muted">{tx({ ru: 'Словарная форма', en: 'Dictionary form', tr: 'Sözlük biçimi' })}:</span> <b className="ko">{sel.lemma}</b>{' '}
-                  <button type="button" className="speak" aria-label="Listen" onClick={() => speakIn(sel.lemma, lang)}>
+                  <button type="button" className="speak" aria-label="Listen" onClick={() => hear(sel.lemma)}>
                     🔊
                   </button>
                 </p>
@@ -142,7 +191,7 @@ export default function StoryReader() {
                     <div>
                       <b className="ko">{form}</b>
                       {key !== form && <span className="muted"> → <b className="ko">{key}</b></span>}{' '}
-                      <button type="button" className="speak" aria-label="Listen" onClick={() => speakIn(key, lang)}>
+                      <button type="button" className="speak" aria-label="Listen" onClick={() => hear(key)}>
                         🔊
                       </button>
                     </div>
@@ -181,25 +230,7 @@ export default function StoryReader() {
           </button>
         ))}
       </div>
-      {canSpeak() && (
-        <button
-          type="button"
-          className={`btn small ${playing ? 'bad' : ''}`}
-          onClick={() => {
-            if (playing) {
-              stopSpeaking();
-              setPlaying(false);
-            } else {
-              setPlaying(true);
-              speakText(plain, lang, 0.8, () => setPlaying(false));
-            }
-          }}
-        >
-          {playing
-            ? `⏹ ${tx({ ru: 'Остановить', en: 'Stop', kk: 'Тоқтату', tr: 'Durdur' })}`
-            : `▶ ${tx({ ru: 'Слушать рассказ', en: 'Listen to the story', kk: 'Тыңдау', tr: 'Hikâyeyi dinle' })}`}
-        </button>
-      )}
+      {canSpeak() && controls()}
 
       <Card className="story-text">
         {text.map((par, i) => (
